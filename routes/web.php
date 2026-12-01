@@ -15,6 +15,15 @@ use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
+| Public Storage Fallback (for hosts where storage:link symlink is unavailable)
+|--------------------------------------------------------------------------
+*/
+Route::get('/storage/portfolios/{filename}', [FrontendController::class, 'storagePortfolio'])
+    ->where('filename', '[A-Za-z0-9._-]+')
+    ->name('storage.portfolio');
+
+/*
+|--------------------------------------------------------------------------
 | Frontend Public Routes
 |--------------------------------------------------------------------------
 */

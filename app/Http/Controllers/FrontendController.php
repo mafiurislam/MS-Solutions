@@ -10,6 +10,7 @@ use App\Models\Portfolio;
 use App\Models\Service;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class FrontendController extends Controller
 {
@@ -101,5 +102,14 @@ class FrontendController extends Controller
         }
 
         return back()->with('success', 'Thank you! Your message has been received.');
+    }
+
+    public function storagePortfolio(string $filename)
+    {
+        $safeName = basename($filename);
+        $path = 'portfolios/' . $safeName;
+        abort_unless(Storage::disk('public')->exists($path), 404);
+
+        return Storage::disk('public')->response($path);
     }
 }
