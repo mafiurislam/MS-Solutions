@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'WebGrid (' . ($siteSettings['site_title'] ?? 'MS Solutions') . ') – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura')
+@section('title', ($siteSettings['site_title'] ?? 'WebGrid') . ' – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura')
 @section('meta_description', 'WebGrid (MS Solutions) is a top-rated website development, e-commerce store, nursery website, digital marketing, Google Ads & graphic designing company serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, all over West Bengal & Tripura.')
 @section('meta_keywords', 'WebGrid, MS Solutions, web development company in habra, web development company in kolkata, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, website designing company, ecommerce website development, nursery website design, digital marketing, google ads, graphic designing, seo services')
 
@@ -59,81 +59,17 @@
         </div>
     </section>
 
-    <!-- Recent Work Portfolio Showcase (Shows ALL Featured Websites Directly After Banner) -->
+    <!-- Recent Work Portfolio Showcase (Clean Grouped Sub-Sections — Bold Titles Only, Zero Clutter) -->
     <section class="projects-section-home3" id="portfolio-showcase" style="padding-top: 60px;">
         <div class="auto-container">
             <div class="sec-title text-center">
                 <span class="sub-title">{{ $portfolioSec->badge ?? 'OUR PORTFOLIO' }}</span>
                 <h2>{{ $portfolioSec->title ?? 'Explore Our Live Website Showcase' }}</h2>
-                @if($portfolioSec && $portfolioSec->subtitle)
-                    <p class="text-muted mx-auto" style="max-width: 720px;">{{ $portfolioSec->subtitle }}</p>
-                @endif
             </div>
 
-            <!-- Interactive Category Filter Pills (All Websites Shown By Default) -->
-            <div class="portfolio-filter-bar mb-4" data-portfolio-filter-group="home">
-                <button type="button" class="portfolio-filter-btn active" data-filter="all">
-                    <i class="fa fa-th-large me-1"></i> All Websites ({{ $portfolios->count() }})
-                </button>
-                <button type="button" class="portfolio-filter-btn" data-filter="nursery">
-                    <i class="fa fa-leaf me-1"></i> Nursery E-Commerce
-                </button>
-                <button type="button" class="portfolio-filter-btn" data-filter="ecommerce">
-                    <i class="fa fa-shopping-bag me-1"></i> E-Commerce Stores
-                </button>
-                <button type="button" class="portfolio-filter-btn" data-filter="interior">
-                    <i class="fa fa-couch me-1"></i> Interior Design
-                </button>
-                <button type="button" class="portfolio-filter-btn" data-filter="travel">
-                    <i class="fa fa-plane-departure me-1"></i> Tours &amp; Travels
-                </button>
-                <button type="button" class="portfolio-filter-btn" data-filter="business">
-                    <i class="fa fa-building me-1"></i> Business &amp; Corporate
-                </button>
-            </div>
+            @include('partials.portfolio-showcase', ['portfolios' => $portfolios])
 
-            <div class="row g-4" id="home-portfolio-grid">
-                @forelse($portfolios as $portfolio)
-                    @php
-                        $catLower = strtolower($portfolio->category ?? '');
-                        $filterTags = 'all';
-                        if (str_contains($catLower, 'nursery')) {
-                            $filterTags .= ' nursery ecommerce';
-                        } elseif (str_contains($catLower, 'commerce') || str_contains($catLower, 'retail') || str_contains($catLower, 'hypermarket') || str_contains($catLower, 'jewelry')) {
-                            $filterTags .= ' ecommerce';
-                        }
-                        if (str_contains($catLower, 'interior')) {
-                            $filterTags .= ' interior business';
-                        }
-                        if (str_contains($catLower, 'travel') || str_contains($catLower, 'tour') || str_contains($catLower, 'transport')) {
-                            $filterTags .= ' travel business';
-                        }
-                        if (str_contains($catLower, 'business') || str_contains($catLower, 'real estate') || str_contains($catLower, 'health') || str_contains($catLower, 'ngo') || str_contains($catLower, 'charity') || str_contains($catLower, 'corporate')) {
-                            $filterTags .= ' business';
-                        }
-                    @endphp
-                    <div class="col-lg-4 col-md-6 portfolio-grid-item" data-groups="{{ $filterTags }}">
-                        <a href="{{ $portfolio->project_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="project-block-home3">
-                            <span class="portfolio-cat-pill">{{ $portfolio->category }}</span>
-                            <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" loading="lazy">
-                            <div class="caption-box">
-                                <div class="caption-text">
-                                    <h4>{{ $portfolio->title }}</h4>
-                                    @if($portfolio->description)
-                                        <p class="caption-desc">{{ \Illuminate\Support\Str::limit($portfolio->description, 68) }}</p>
-                                    @endif
-                                </div>
-                                <span class="visit-btn">Visit Site <i class="fa fa-external-link-alt"></i></span>
-                            </div>
-                        </a>
-                    </div>
-                @empty
-                    <div class="col-12 text-center text-muted">
-                        <p>No portfolios available yet.</p>
-                    </div>
-                @endforelse
-            </div>
-            <div class="text-center mt-5">
+            <div class="text-center mt-4">
                 <a href="{{ route('portfolios') }}" class="theme-btn btn-style-one">View All Portfolios <i class="fa fa-arrow-right ms-2"></i></a>
             </div>
         </div>

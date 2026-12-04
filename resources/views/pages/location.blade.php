@@ -105,15 +105,14 @@
             </div>
             <div class="row g-4">
                 @foreach($portfolios->take(9) as $portfolio)
-                    <div class="col-lg-4 col-md-6">
-                        <a href="{{ $portfolio->project_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="project-block-home3">
-                            <span class="portfolio-cat-pill">{{ $portfolio->category }}</span>
-                            <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }} - Web Development {{ $location['city'] }}" loading="lazy">
-                            <div class="caption-box">
-                                <div class="caption-text">
-                                    <h4>{{ $portfolio->title }}</h4>
-                                </div>
-                                <span class="visit-btn">Visit Site <i class="fa fa-external-link-alt"></i></span>
+                    <div class="col-lg-4 col-md-6 col-12">
+                        <a href="{{ $portfolio->project_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="portfolio-clean-card">
+                            <div class="portfolio-clean-media">
+                                <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }} - Web Development {{ $location['city'] }}" loading="lazy">
+                            </div>
+                            <div class="portfolio-clean-footer">
+                                <h4 class="portfolio-clean-title">{{ $portfolio->title }}</h4>
+                                <span class="portfolio-clean-visit">Visit <i class="fa fa-arrow-up-right-from-square"></i></span>
                             </div>
                         </a>
                     </div>

@@ -31,9 +31,9 @@ class MsSolutionsWebsiteTest extends TestCase
         }
     }
 
-    public function test_all_19_portfolios_render_on_home_and_portfolios_pages(): void
+    public function test_all_25_portfolios_render_grouped_on_home_and_portfolios_pages(): void
     {
-        $this->assertEquals(19, Portfolio::count());
+        $this->assertEquals(25, Portfolio::count());
 
         $expectedTitles = [
             'Asha Nursery E-Store',
@@ -48,23 +48,43 @@ class MsSolutionsWebsiteTest extends TestCase
             'CaratLane Fine Jewelry',
             'Kisna Diamond & Jewelry',
             'SPAR India Hypermarket',
-            'HomeLane Modular Interiors',
+            'Practo Doctor Portal',
+            'Tata 1mg Medicine Store',
+            'Apollo Hospitals Care',
             'Sundarban Safari Tours',
             'Kolkata Fast Travels',
             'Thrillophilia Adventure Tours',
+            'HomeLane Modular Interiors',
             'Square Yards Real Estate',
-            'Practo Healthcare Portal',
+            'Housing Property Portal',
+            'Zoho Corporate Suite',
+            'Urban Company Services',
             'Smile Foundation India',
+            'GiveIndia Foundation',
+        ];
+
+        $expectedGroups = [
+            'E-Commerce',
+            'Medicine & Doctor',
+            'Tours & Travels',
+            'Real Estate & Interior',
+            'Corporate & Business',
+            'NGO & Charity',
         ];
 
         $homeResponse = $this->get('/');
         $homeResponse->assertStatus(200);
+        $homeResponse->assertDontSee('portfolio-filter-bar', false);
+        foreach ($expectedGroups as $group) {
+            $homeResponse->assertSee($group);
+        }
         foreach ($expectedTitles as $title) {
             $homeResponse->assertSee($title);
         }
 
         $portfoliosResponse = $this->get('/portfolios');
         $portfoliosResponse->assertStatus(200);
+        $portfoliosResponse->assertDontSee('portfolio-filter-bar', false);
         foreach ($expectedTitles as $title) {
             $portfoliosResponse->assertSee($title);
         }
