@@ -3,9 +3,9 @@
 <head>
     @php
         $seoSiteTitle = $siteSettings['site_title'] ?? 'WebGrid';
-        $seoDefaultTitle = $seoSiteTitle . ' – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura';
-        $seoDefaultDesc = $seoSiteTitle . ' (Build • Innovate • Grow) is the #1 website designing, web development, e-commerce store, nursery website, digital marketing, Google Ads & graphic designing company serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Tripura & all over India.';
-        $seoDefaultKeywords = 'WebGrid, webgrid.store, web development company in kolkata, web development company in habra, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, website designing company in kolkata barasat habra, ecommerce website development, nursery website design, digital marketing agency, google ads management, graphic designing, seo services';
+        $seoDefaultTitle = $seoSiteTitle . ' – Best Website Development, Digital Marketing & App Development Company in Kolkata, Howrah, Bagnan, Barasat, Habra, West Bengal & Tripura';
+        $seoDefaultDesc = $seoSiteTitle . ' is the best website development company, digital marketing company near me & app development company serving Kolkata, Howrah, Bagnan, Habra, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Tripura & India.';
+        $seoDefaultKeywords = 'web developer company near me, website development company near me, best website development company, web development company, digital marketing company near me, best digital marketing company, app development company, mobile app development company, web development company in howrah, website development company in howrah, website development company near howrah, web development company in bagnan, website development company near bagnan, web development company in kolkata, web development company in habra, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, ecommerce website development, google ads agency, graphic designing, seo services, WebGrid, webgrid.store';
         $seoCanonicalUrl = url()->current();
         $seoBaseUrl = rtrim(str_contains(request()->getSchemeAndHttpHost(), 'localhost') ? config('app.url', 'https://webgrid.store') : request()->getSchemeAndHttpHost(), '/');
         $seoGoogleBusiness = $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8';
@@ -50,11 +50,13 @@
                         'longitude' => 88.6500,
                     ],
                     'areaServed' => [
+                        ['@type' => 'City', 'name' => 'Kolkata'],
+                        ['@type' => 'City', 'name' => 'Howrah'],
+                        ['@type' => 'City', 'name' => 'Bagnan'],
                         ['@type' => 'City', 'name' => 'Habra'],
                         ['@type' => 'City', 'name' => 'Ashoknagar'],
                         ['@type' => 'City', 'name' => 'Barasat'],
                         ['@type' => 'City', 'name' => 'Madhyamgram'],
-                        ['@type' => 'City', 'name' => 'Kolkata'],
                         ['@type' => 'AdministrativeArea', 'name' => 'Murshidabad'],
                         ['@type' => 'AdministrativeArea', 'name' => 'North 24 Parganas'],
                         ['@type' => 'State', 'name' => 'West Bengal'],
@@ -65,9 +67,10 @@
                     'sameAs' => $seoSameAs,
                     'hasOfferCatalog' => [
                         '@type' => 'OfferCatalog',
-                        'name' => 'Web Development, Digital Marketing & Graphic Design Services',
+                        'name' => 'Web Development, Mobile App Development, Digital Marketing & Graphic Design Services',
                         'itemListElement' => [
                             ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Website Development & Custom Web Design']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Mobile App Development (Android & iOS Apps)']],
                             ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'E-Commerce & Online Nursery Website Development']],
                             ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Digital Marketing & Social Media Marketing']],
                             ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Google Ads & PPC Advertising Management']],
@@ -99,7 +102,7 @@
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="geo.region" content="IN-WB">
-    <meta name="geo.placename" content="Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Agartala, Tripura">
+    <meta name="geo.placename" content="Kolkata, Howrah, Bagnan, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Agartala, Tripura">
     <meta name="geo.position" content="22.8400;88.6500">
     <meta name="ICBM" content="22.8400, 88.6500">
     <meta name="theme-color" content="#01D8E1">
@@ -334,8 +337,10 @@
                         <i class="fa fa-map-marker-alt me-1"></i> Web Development Service Areas Across West Bengal &amp; Tripura
                     </div>
                     <div class="d-flex flex-wrap gap-2 small">
-                        <a href="{{ route('location.show', 'habra') }}" class="text-light opacity-75">Web Development in Habra</a> &bull;
                         <a href="{{ route('location.show', 'kolkata') }}" class="text-light opacity-75">Web Development in Kolkata</a> &bull;
+                        <a href="{{ route('location.show', 'howrah') }}" class="text-light opacity-75">Web Development in Howrah</a> &bull;
+                        <a href="{{ route('location.show', 'bagnan') }}" class="text-light opacity-75">Web Development in Bagnan</a> &bull;
+                        <a href="{{ route('location.show', 'habra') }}" class="text-light opacity-75">Web Development in Habra</a> &bull;
                         <a href="{{ route('location.show', 'barasat') }}" class="text-light opacity-75">Web Development in Barasat</a> &bull;
                         <a href="{{ route('location.show', 'ashoknagar') }}" class="text-light opacity-75">Web Development in Ashoknagar</a> &bull;
                         <a href="{{ route('location.show', 'madhyamgram') }}" class="text-light opacity-75">Web Development in Madhyamgram</a> &bull;

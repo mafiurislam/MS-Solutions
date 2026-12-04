@@ -48,9 +48,9 @@ Route::get('/faq', [FrontendController::class, 'faq'])->name('faq');
 Route::get('/contact', [FrontendController::class, 'contact'])->name('contact');
 Route::post('/contact', [FrontendController::class, 'submitContact'])->name('contact.submit');
 
-// Geo-Targeted Local SEO Landing Pages (Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Tripura)
+// Geo-Targeted Local SEO Landing Pages (Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Howrah, Bagnan, Murshidabad, West Bengal, Tripura)
 Route::get('/web-development-company-in-{city}', [FrontendController::class, 'locationPage'])
-    ->where('city', 'habra|kolkata|barasat|ashoknagar|madhyamgram|murshidabad|west-bengal|tripura')
+    ->where('city', 'habra|kolkata|barasat|ashoknagar|madhyamgram|howrah|bagnan|murshidabad|west-bengal|tripura')
     ->name('location.show');
 
 /*

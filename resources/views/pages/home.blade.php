@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', ($siteSettings['site_title'] ?? 'WebGrid') . ' – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura')
-@section('meta_description', 'WebGrid (MS Solutions) is a top-rated website development, e-commerce store, nursery website, digital marketing, Google Ads & graphic designing company serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, all over West Bengal & Tripura.')
-@section('meta_keywords', 'WebGrid, MS Solutions, web development company in habra, web development company in kolkata, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, website designing company, ecommerce website development, nursery website design, digital marketing, google ads, graphic designing, seo services')
+@section('title', ($siteSettings['site_title'] ?? 'WebGrid') . ' – Best Website Development, Digital Marketing & App Development Company in Kolkata, Howrah, Bagnan, Barasat, Habra, West Bengal & Tripura')
+@section('meta_description', 'Searching for the best web developer company near me, digital marketing company near me, or app development company? WebGrid builds high-ranking websites, e-commerce stores, Android/iOS apps & Google Ads across Kolkata, Howrah, Bagnan, Habra, Barasat, West Bengal & Tripura.')
+@section('meta_keywords', 'web developer company near me, website development company near me, best website development company, web development company, digital marketing company near me, best digital marketing company, app development company, web development company in howrah, website development company in howrah, website development company near howrah, web development company in bagnan, website development company near bagnan, web development company in kolkata, web development company in habra, web development company in barasat, web development company in west bengal, web development company in tripura, WebGrid')
 
 @push('schema')
 @if(isset($faqs) && $faqs->count() > 0)
@@ -408,10 +408,12 @@
                 <span class="badge rounded-pill px-3 py-2 mb-2" style="background: rgba(1, 216, 225, 0.14); color: #0284c7;">
                     <i class="fa fa-map-marker-alt me-1"></i> #1 WEB DEVELOPMENT ACROSS WEST BENGAL &amp; TRIPURA
                 </span>
-                <h3 class="h4 fw-bold mb-3">Serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal &amp; Tripura</h3>
+                <h3 class="h4 fw-bold mb-3">Serving Kolkata, Howrah, Bagnan, Habra, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal &amp; Tripura</h3>
                 <div class="d-flex flex-wrap justify-content-center gap-2">
-                    <a href="{{ route('location.show', 'habra') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Habra</a>
                     <a href="{{ route('location.show', 'kolkata') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Kolkata</a>
+                    <a href="{{ route('location.show', 'howrah') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Howrah</a>
+                    <a href="{{ route('location.show', 'bagnan') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Bagnan</a>
+                    <a href="{{ route('location.show', 'habra') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Habra</a>
                     <a href="{{ route('location.show', 'barasat') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Barasat</a>
                     <a href="{{ route('location.show', 'ashoknagar') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Ashoknagar</a>
                     <a href="{{ route('location.show', 'madhyamgram') }}" class="portfolio-filter-btn text-decoration-none"><i class="fa fa-location-dot text-info me-1"></i> Madhyamgram</a>

@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Website Development, Digital Marketing, Google Ads & Graphic Design Services – ' . ($siteSettings['site_title'] ?? 'MS Solutions'))
-@section('meta_description', 'Explore custom website development, e-commerce store building, digital marketing, Google Ads PPC management, graphic designing, UI/UX design, and SEO optimization services by MS Solutions.')
-@section('meta_keywords', 'website development services, web development company, e-commerce development, digital marketing services, google ads management, graphic designing services, ui ux designing, seo services')
+@section('title', 'Best Website Development, Digital Marketing, App Development, Google Ads & Graphic Design Company – ' . ($siteSettings['site_title'] ?? 'WebGrid'))
+@section('meta_description', 'WebGrid is the best website development company, digital marketing company near me, and mobile app development company in Kolkata, Howrah, Bagnan & West Bengal.')
+@section('meta_keywords', 'best website development company, web developer company near me, digital marketing company near me, best digital marketing company, app development company, mobile app development, google ads management, graphic designing services, seo services, howrah, bagnan, kolkata')
 
 @section('content')
     @php

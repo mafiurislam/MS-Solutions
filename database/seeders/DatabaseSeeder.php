@@ -565,12 +565,20 @@ class DatabaseSeeder extends Seeder
                 'order' => 7,
             ],
             [
+                'title' => 'Mobile App Development',
+                'slug' => 'mobile-app-development',
+                'icon' => 'fa fa-mobile-screen-button',
+                'short_description' => 'Custom Android & iOS mobile app development for e-commerce, delivery, healthcare, booking, and enterprise businesses.',
+                'quote_link' => null,
+                'order' => 8,
+            ],
+            [
                 'title' => 'Custom Software Solutions',
                 'slug' => 'custom-software-solutions',
                 'icon' => 'fa fa-cogs',
                 'short_description' => 'Tailored software, CRM/ERP integrations, and API backends built to automate your business operations.',
                 'quote_link' => null,
-                'order' => 8,
+                'order' => 9,
             ],
         ];
 
@@ -635,16 +643,34 @@ class DatabaseSeeder extends Seeder
                 'order' => 3,
             ],
             [
+                'question' => 'Which is the best website development & web developer company near me in Kolkata, Howrah, Bagnan & West Bengal?',
+                'answer' => 'WebGrid is a top-rated website development company serving Kolkata, Howrah, Bagnan, Habra, Barasat, Ashoknagar, Madhyamgram, Murshidabad, all over West Bengal, and Tripura with fast, mobile-friendly business websites and e-commerce stores.',
+                'page_or_category' => 'general',
+                'order' => 4,
+            ],
+            [
+                'question' => 'Are you the best digital marketing company near me for Google Ads, SEO & Social Media?',
+                'answer' => 'Yes! WebGrid is a full-service digital marketing company offering Google Ads (PPC), Local SEO, Google Business Profile optimization, Facebook & Instagram Ads, and graphic designing to help businesses rank at the top of Google and generate daily leads.',
+                'page_or_category' => 'general',
+                'order' => 5,
+            ],
+            [
+                'question' => 'Do you also work as an app development company for Android & iOS mobile apps?',
+                'answer' => 'Yes! Alongside custom website development and e-commerce stores, our app development team builds fast, modern Android and iOS mobile applications with integrated admin dashboards.',
+                'page_or_category' => 'general',
+                'order' => 6,
+            ],
+            [
                 'question' => 'What is a front-end website developer?',
                 'answer' => 'A front-end developer builds the visible interface that users interact with directly in web browsers using HTML, CSS, JavaScript, and modern frontend frameworks.',
                 'page_or_category' => 'development',
-                'order' => 4,
+                'order' => 7,
             ],
             [
                 'question' => 'What is WordPress website development?',
                 'answer' => 'WordPress website development involves customizing themes, plugins, custom post types, and WooCommerce stores to allow non-technical business owners to easily edit website content.',
                 'page_or_category' => 'cms',
-                'order' => 5,
+                'order' => 8,
             ],
         ];
 

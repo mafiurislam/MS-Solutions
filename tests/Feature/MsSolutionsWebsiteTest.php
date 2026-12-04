@@ -300,8 +300,8 @@ class MsSolutionsWebsiteTest extends TestCase
             file_get_contents(public_path('robots.txt'))
         );
 
-        // 5. All 8 regional Local SEO city landing pages load cleanly and appear in sitemap.xml
-        $cities = ['habra', 'kolkata', 'barasat', 'ashoknagar', 'madhyamgram', 'murshidabad', 'west-bengal', 'tripura'];
+        // 5. All 10 regional Local SEO city landing pages load cleanly and appear in sitemap.xml
+        $cities = ['habra', 'kolkata', 'barasat', 'ashoknagar', 'madhyamgram', 'howrah', 'bagnan', 'murshidabad', 'west-bengal', 'tripura'];
         foreach ($cities as $city) {
             $locUrl = '/web-development-company-in-' . $city;
             $sitemap->assertSee($locUrl, false);
@@ -310,5 +310,12 @@ class MsSolutionsWebsiteTest extends TestCase
                 ->assertSee('application/ld+json', false)
                 ->assertSee('google-site-verification', false);
         }
+
+        // 6. High-intent near-me, App Development, Howrah & Bagnan keywords appear on homepage
+        $home->assertSee('digital marketing company near me', false);
+        $home->assertSee('web developer company near me', false);
+        $home->assertSee('app development company', false);
+        $home->assertSee('web development company in howrah', false);
+        $home->assertSee('web development company in bagnan', false);
     }
 }

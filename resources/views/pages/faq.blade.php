@@ -1,7 +1,8 @@
 @extends('layouts.app')
 
-@section('title', 'Website Development & Digital Marketing FAQ – ' . ($siteSettings['site_title'] ?? 'MS Solutions'))
-@section('meta_description', 'Frequently asked questions about website development cost, timeline, mobile responsiveness, e-commerce design, SEO, and Google Ads at MS Solutions.')
+@section('title', 'Best Website Development, Digital Marketing & App Development Company Near Me FAQ – ' . ($siteSettings['site_title'] ?? 'WebGrid'))
+@section('meta_description', 'Answers to top questions about choosing the best web developer company near me, digital marketing company near me, mobile app development & website design in Kolkata, Howrah, Bagnan & West Bengal.')
+@section('meta_keywords', 'digital marketing company near me, web developer company near me, best website development company, best digital marketing company, app development company, web development company in howrah, website development company near howrah, bagnan, kolkata, west bengal')
 
 @push('schema')
 @if(isset($faqs) && $faqs->count() > 0)
