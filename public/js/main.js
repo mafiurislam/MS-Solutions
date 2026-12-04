@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }).catch(err => console.log('Message logged:', err));
 
             // WhatsApp Message
-            const waMessage = `*New Inquiry from MS Solutions Website*%0A%0A` +
+            const waMessage = `*New Inquiry from WebGrid Website*%0A%0A` +
                 `*Name:* ${encodeURIComponent(name)}%0A` +
                 `*Email:* ${encodeURIComponent(email)}%0A` +
                 `*Phone:* ${encodeURIComponent(phone)}%0A` +

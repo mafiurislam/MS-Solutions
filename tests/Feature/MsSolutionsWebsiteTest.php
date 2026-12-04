@@ -261,6 +261,9 @@ class MsSolutionsWebsiteTest extends TestCase
         $home->assertSee('ProfessionalService', false);
         $home->assertSee('FAQPage', false);
         $home->assertSee('https://share.google/Bc6DZHncWPwNP9hy8', false);
+        $home->assertSee('webgrid-logo.jpg', false);
+        $home->assertSee('info@webgrid.store', false);
+        $home->assertSee('Official Google Business Profile', false);
 
         // 3. XML Sitemap returns valid XML with all core URLs
         $sitemap = $this->get('/sitemap.xml');

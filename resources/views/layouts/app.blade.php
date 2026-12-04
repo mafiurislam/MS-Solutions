@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
     @php
-        $seoSiteTitle = $siteSettings['site_title'] ?? 'MS Solutions';
-        $seoDefaultTitle = 'WebGrid (' . $seoSiteTitle . ') – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura';
-        $seoDefaultDesc = 'WebGrid (' . $seoSiteTitle . ') is the #1 website designing, web development, e-commerce store, nursery website, digital marketing, Google Ads & graphic designing company serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura.';
-        $seoDefaultKeywords = 'WebGrid, MS Solutions, web development company in kolkata, web development company in habra, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, website designing company in kolkata barasat habra, ecommerce website development, nursery website design, digital marketing agency, google ads management, graphic designing, seo services, webgrid.store';
+        $seoSiteTitle = $siteSettings['site_title'] ?? 'WebGrid';
+        $seoDefaultTitle = $seoSiteTitle . ' – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura';
+        $seoDefaultDesc = $seoSiteTitle . ' (Build • Innovate • Grow) is the #1 website designing, web development, e-commerce store, nursery website, digital marketing, Google Ads & graphic designing company serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Tripura & all over India.';
+        $seoDefaultKeywords = 'WebGrid, webgrid.store, web development company in kolkata, web development company in habra, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, website designing company in kolkata barasat habra, ecommerce website development, nursery website design, digital marketing agency, google ads management, graphic designing, seo services';
         $seoCanonicalUrl = url()->current();
         $seoBaseUrl = rtrim(str_contains(request()->getSchemeAndHttpHost(), 'localhost') ? config('app.url', 'https://webgrid.store') : request()->getSchemeAndHttpHost(), '/');
         $seoGoogleBusiness = $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8';
-        $seoOgImage = asset('images/portfolio_asha_nursery.png');
-        $seoLogoAbs = $siteLogoUrl ?? asset('images/logo.svg');
+        $seoOgImage = asset('images/webgrid-logo.jpg');
+        $seoLogoAbs = $siteLogoUrl ?? asset('images/webgrid-logo.jpg');
         $seoSameAs = array_values(array_filter([
             $seoGoogleBusiness,
             $siteSettings['facebook_url'] ?? null,
@@ -25,8 +25,8 @@
                 [
                     '@type' => ['Organization', 'LocalBusiness', 'ProfessionalService'],
                     '@id' => $seoBaseUrl . '/#organization',
-                    'name' => 'WebGrid – ' . $seoSiteTitle,
-                    'alternateName' => ['WebGrid', 'MS Solutions', 'WebGrid Website Designing Web Development Company in Kolkata Barasat Habra'],
+                    'name' => $seoSiteTitle . ' – Website Designing & Web Development Company',
+                    'alternateName' => ['WebGrid', 'WebGrid Web Development Company', 'WebGrid Kolkata Barasat Habra'],
                     'url' => $seoBaseUrl . '/',
                     'logo' => [
                         '@type' => 'ImageObject',
@@ -35,7 +35,7 @@
                     'image' => $seoOgImage,
                     'description' => $seoDefaultDesc,
                     'telephone' => '+91-' . preg_replace('/^91/', '', (string) ($whatsappNumber ?? '919382559266')),
-                    'email' => $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com',
+                    'email' => $siteSettings['contact_email'] ?? 'info@webgrid.store',
                     'priceRange' => '₹₹',
                     'address' => [
                         '@type' => 'PostalAddress',
@@ -127,10 +127,9 @@
     <meta name="twitter:image" content="@yield('og_image', $seoOgImage)">
 
     <!-- Favicon & Site Brand Icons -->
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ $siteFaviconUrl ?? asset('images/favicon.png') }}">
-    <link rel="icon" type="image/svg+xml" href="{{ $siteLogoUrl ?? asset('images/logo.svg') }}">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
-    <link rel="apple-touch-icon" href="{{ $siteLogoUrl ?? asset('images/logo.svg') }}">
+    <link rel="icon" type="image/png" sizes="192x192" href="{{ $siteFaviconUrl ?? asset('images/favicon.png') }}?v=2">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ $siteFaviconUrl ?? asset('images/favicon.png') }}?v=2">
 
     <!-- Structured Data (Schema.org JSON-LD for Google Rich Results) -->
     <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
@@ -158,8 +157,8 @@
                     <div class="inner-container">
                         <div class="top-left">
                             <ul class="list-style-one">
-                                <li><i class="fa fa-envelope"></i> <a href="mailto:{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}">{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}</a></li>
-                                <li><i class="fa fa-map-marker-alt"></i> {{ $siteSettings['contact_address'] ?? 'Kolkata, West Bengal, India' }}</li>
+                                <li><i class="fa fa-envelope"></i> <a href="mailto:{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}">{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}</a></li>
+                                <li><i class="fa fa-map-marker-alt"></i> {{ $siteSettings['contact_address'] ?? 'Barasat & Kolkata, West Bengal, India' }}</li>
                             </ul>
                         </div>
                         <div class="top-right">
@@ -189,7 +188,7 @@
                 <div class="auto-container">
                     <div class="main-box">
                         <div class="logo-box">
-                            <a href="{{ route('home') }}"><img src="{{ $siteLogoUrl ?? asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}"></a>
+                            <a href="{{ route('home') }}"><img src="{{ $siteLogoUrl ?? asset('images/webgrid-logo.jpg') }}" alt="{{ $siteSettings['site_title'] ?? 'WebGrid' }}" style="max-height: 54px; width: auto; object-fit: contain;"></a>
                         </div>
                         <div class="nav-outer">
                             <nav class="main-menu">
@@ -228,7 +227,7 @@
         <div class="menu-backdrop"></div>
         <div class="mobile-menu">
             <div class="upper-box">
-                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ $siteLogoUrl ?? asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}"></a></div>
+                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ $siteLogoUrl ?? asset('images/webgrid-logo.jpg') }}" alt="{{ $siteSettings['site_title'] ?? 'WebGrid' }}" style="max-height: 46px; width: auto; object-fit: contain;"></a></div>
                 <div class="close-btn"><i class="fa fa-times"></i></div>
             </div>
             <ul class="navigation">
@@ -252,7 +251,7 @@
             </div>
             <div class="contact-info-box">
                 <span class="title">Send Email</span>
-                <a href="mailto:{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}">{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}</a>
+                <a href="mailto:{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}">{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}</a>
             </div>
         </div>
 
@@ -278,7 +277,7 @@
                                 <i class="fa fa-envelope"></i>
                                 <div>
                                     <span class="title">Send Email</span>
-                                    <a href="mailto:{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}">{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}</a>
+                                    <a href="mailto:{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}">{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}</a>
                                 </div>
                             </div>
                         </div>
@@ -297,8 +296,10 @@
                 <div class="row g-4">
                     <div class="col-lg-5 col-md-12">
                         <div class="footer-widget">
-                            <img src="{{ $siteFooterLogoUrl ?? asset('images/logo-white.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}" style="max-height: 54px; width: auto;" class="mb-3">
-                            <p>{{ $siteSettings['footer_about'] ?? 'MS Solutions is a trusted digital agency offering web development, UI/UX designing, digital marketing, and software solutions.' }}</p>
+                            <div class="d-inline-block bg-white rounded-3 px-3 py-2 mb-3 shadow-sm">
+                                <img src="{{ $siteFooterLogoUrl ?? asset('images/webgrid-logo.jpg') }}" alt="{{ $siteSettings['site_title'] ?? 'WebGrid' }}" style="max-height: 54px; width: auto; object-fit: contain;">
+                            </div>
+                            <p>{{ $siteSettings['footer_about'] ?? 'WebGrid is a trusted web development & digital marketing company offering custom websites, e-commerce stores, Google Ads, graphic designing, and SEO services.' }}</p>
                         </div>
                     </div>
                     <div class="col-lg-3 col-md-6">

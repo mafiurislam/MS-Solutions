@@ -42,7 +42,7 @@
                                 @if(!empty($settings['site_logo']))
                                     <div class="form-check mt-2">
                                         <input class="form-check-input" type="checkbox" name="reset_site_logo" value="1" id="resetSiteLogo">
-                                        <label class="form-check-label small text-warning" for="resetSiteLogo">Reset to default MS Solutions logo</label>
+                                        <label class="form-check-label small text-warning" for="resetSiteLogo">Reset to default WebGrid logo</label>
                                     </div>
                                 @endif
                             </div>

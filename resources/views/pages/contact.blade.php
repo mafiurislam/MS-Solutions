@@ -36,15 +36,15 @@
                         <i class="fa fa-envelope fa-2x text-info mb-3"></i>
                         <h4 class="h5 fw-bold">Email Inquiries</h4>
                         <p class="text-muted small mb-2">Send your RFPs or detailed specs.</p>
-                        <a href="mailto:{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}" class="text-dark fw-bold text-decoration-none">{{ $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com' }}</a>
+                        <a href="mailto:{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}" class="text-dark fw-bold text-decoration-none">{{ $siteSettings['contact_email'] ?? 'info@webgrid.store' }}</a>
                     </div>
                 </div>
                 <div class="col-md-4">
                     <div class="p-4 bg-white shadow-sm rounded-4 text-center border-top border-4 border-info h-100">
-                        <i class="fa fa-map-marker-alt fa-2x text-info mb-3"></i>
-                        <h4 class="h5 fw-bold">Our Headquarters</h4>
-                        <p class="text-muted small mb-2">Visit our digital delivery center.</p>
-                        <span class="text-dark fw-bold">{{ $siteSettings['contact_address'] ?? 'Kolkata, West Bengal, India' }}</span>
+                        <i class="fab fa-google fa-2x text-primary mb-3"></i>
+                        <h4 class="h5 fw-bold">Google Business Profile</h4>
+                        <p class="text-muted small mb-2">{{ $siteSettings['contact_address'] ?? 'Barasat & Kolkata, West Bengal, India' }}</p>
+                        <a href="{{ $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8' }}" target="_blank" rel="noopener noreferrer" class="text-primary fw-bold text-decoration-none">View WebGrid on Google <i class="fa fa-external-link-alt ms-1 small"></i></a>
                     </div>
                 </div>
             </div>

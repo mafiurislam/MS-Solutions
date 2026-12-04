@@ -52,13 +52,13 @@ class AppServiceProvider extends ServiceProvider
                 return asset('storage/' . ltrim($value, '/'));
             };
 
-            $siteLogoUrl = $resolveAsset($settings['site_logo'] ?? null, 'images/logo.svg');
+            $siteLogoUrl = $resolveAsset($settings['site_logo'] ?? null, 'images/webgrid-logo.jpg');
             $siteFooterLogoUrl = ! empty($settings['site_footer_logo'])
-                ? $resolveAsset($settings['site_footer_logo'], 'images/logo-white.svg')
-                : (! empty($settings['site_logo']) ? $siteLogoUrl : asset('images/logo-white.svg'));
+                ? $resolveAsset($settings['site_footer_logo'], 'images/webgrid-logo.jpg')
+                : $siteLogoUrl;
             $siteFaviconUrl = ! empty($settings['site_favicon'])
                 ? $resolveAsset($settings['site_favicon'], 'images/favicon.png')
-                : (! empty($settings['site_logo']) ? $siteLogoUrl : asset('images/favicon.png'));
+                : asset('images/favicon.png');
 
             $rawWa = (string) ($settings['whatsapp_number'] ?? '919382559266');
             $whatsappNumber = preg_replace('/[^0-9]/', '', $rawWa) ?: '919382559266';

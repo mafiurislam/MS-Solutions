@@ -334,6 +334,37 @@
         </div>
     </section>
 
+    <!-- Verified Google Business Profile Showcase -->
+    <section class="py-5" style="background: linear-gradient(135deg, #f0f9ff 0%, #fff7ed 100%);">
+        <div class="auto-container">
+            <div class="p-4 p-md-5 bg-white rounded-4 shadow-sm border d-flex align-items-center justify-content-between flex-wrap gap-4">
+                <div class="d-flex align-items-center gap-4 flex-wrap">
+                    <div class="p-3 rounded-4 border bg-white shadow-sm text-center" style="min-width: 110px;">
+                        <img src="{{ $siteLogoUrl ?? asset('images/webgrid-logo.jpg') }}" alt="WebGrid Official Google Business Profile" style="max-height: 54px; width: auto; object-fit: contain; margin: 0 auto;">
+                    </div>
+                    <div>
+                        <span class="badge rounded-pill px-3 py-1 mb-2" style="background: rgba(66, 133, 244, 0.12); color: #1a73e8; font-weight: 700;">
+                            <i class="fab fa-google me-1"></i> Official Google Business Profile
+                        </span>
+                        <h3 class="h4 fw-bold mb-1 text-dark">WebGrid – Website Designing &amp; Web Development Company</h3>
+                        <p class="text-muted small mb-0">
+                            <span class="text-warning me-2"><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i><i class="fa fa-star"></i></span>
+                            Serving Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Tripura &amp; India
+                        </p>
+                    </div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap">
+                    <a href="{{ $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8' }}" target="_blank" rel="noopener noreferrer" class="theme-btn btn-style-one">
+                        <i class="fab fa-google me-2"></i> View on Google
+                    </a>
+                    <a href="{{ $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8' }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-primary rounded-pill px-4 d-inline-flex align-items-center fw-semibold">
+                        <i class="fa fa-star text-warning me-2"></i> Leave a Review
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Galaxy Card Contact Form -->
     <section class="contact-section">
         <div class="auto-container">

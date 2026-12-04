@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             ['username' => 'admin12345'],
             [
                 'name' => 'Admin',
-                'email' => 'admin@mssolutions.com',
+                'email' => 'info@webgrid.store',
                 'password' => Hash::make('admin123'),
                 'is_admin' => true,
             ]
@@ -278,8 +278,8 @@ class DatabaseSeeder extends Seeder
                 'section_key' => 'home_about',
                 'section_name' => 'Get to Know Us Section',
                 'badge' => 'Get to Know Us',
-                'title' => 'We Are MS Solutions – Your Digital Partner',
-                'subtitle' => 'MS Solutions is a premier digital agency specializing in website development, digital marketing, and modern web design. We help businesses establish a powerful online presence with innovative technology and dedicated support.',
+                'title' => 'We Are WebGrid – Build, Innovate & Grow Online',
+                'subtitle' => 'WebGrid is a premier website development, e-commerce, digital marketing, Google Ads, and graphic designing company serving Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Tripura & all over India.',
                 'image' => 'https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80',
                 'button_text' => 'Get in Touch',
                 'button_link' => '/contact',
@@ -349,8 +349,8 @@ class DatabaseSeeder extends Seeder
                 'section_key' => 'about_hero',
                 'section_name' => 'About Page Banner',
                 'badge' => 'Who We Are',
-                'title' => 'About MS Solutions',
-                'subtitle' => 'Dedicated to delivering state-of-the-art web technology, digital marketing expertise, and visual elegance.',
+                'title' => 'About WebGrid – Web Development Company',
+                'subtitle' => 'Build, Innovate & Grow with state-of-the-art website development, digital marketing, Google Ads, and visual design.',
                 'order' => 1,
             ],
             // ABOUT PAGE: Mission & Vision
@@ -360,7 +360,7 @@ class DatabaseSeeder extends Seeder
                 'section_name' => 'Mission & Vision Story',
                 'badge' => 'Our Story & Mission',
                 'title' => 'Transforming Ideas into Digital Reality',
-                'subtitle' => 'At MS Solutions, we craft custom web systems, mobile applications, and digital marketing strategies designed to give your enterprise a distinct competitive edge.',
+                'subtitle' => 'At WebGrid, we craft custom web systems, e-commerce stores, and digital marketing strategies designed to give your enterprise a distinct competitive edge.',
                 'extra_data' => [
                     'mission_title' => 'Our Mission',
                     'mission_text' => 'To empower businesses worldwide with responsive, secure, and profit-generating web solutions.',
@@ -425,8 +425,8 @@ class DatabaseSeeder extends Seeder
                 'section_key' => 'contact_hero',
                 'section_name' => 'Contact Page Banner',
                 'badge' => 'Reach Out',
-                'title' => 'Contact MS Solutions',
-                'subtitle' => 'We are available 24/7 to discuss your project requirements and offer customized digital proposals.',
+                'title' => 'Contact WebGrid',
+                'subtitle' => 'We are available 24/7 to discuss your website development, e-commerce, Google Ads & digital marketing requirements.',
                 'order' => 1,
             ],
         ];
@@ -621,19 +621,19 @@ class DatabaseSeeder extends Seeder
 
         // 8. Site Settings
         $settings = [
-            'site_title' => 'MS Solutions',
-            'site_tagline' => 'Professional Web Design & Digital Growth Solutions',
-            'contact_email' => 'mssolutions101@gmail.com',
+            'site_title' => 'WebGrid',
+            'site_tagline' => 'Build • Innovate • Grow – Web Development Company',
+            'contact_email' => 'info@webgrid.store',
             'contact_phone' => '9382559266',
-            'contact_address' => 'Kolkata, West Bengal, India',
+            'contact_address' => 'Barasat & Kolkata, West Bengal, India',
             'whatsapp_number' => '919382559266',
             'facebook_url' => 'https://facebook.com',
             'twitter_url' => 'https://twitter.com',
             'instagram_url' => 'https://instagram.com',
             'linkedin_url' => 'https://linkedin.com',
             'google_business_url' => 'https://share.google/Bc6DZHncWPwNP9hy8',
-            'footer_about' => 'MS Solutions is a trusted digital agency offering website development, e-commerce stores, digital marketing, Google Ads, graphic designing, UI/UX design, and SEO services. We help businesses grow online with scalable technology and dedicated support.',
-            'copyright_text' => '© 2026 MS Solutions. All Rights Reserved.',
+            'footer_about' => 'WebGrid is a trusted web development & digital marketing company offering custom websites, e-commerce & nursery stores, Google Ads, graphic designing, UI/UX design, and SEO services across Kolkata, Barasat, Habra, West Bengal, Tripura & India.',
+            'copyright_text' => '© 2026 WebGrid – Web Development Company. All Rights Reserved.',
         ];
 
         foreach ($settings as $key => $val) {
