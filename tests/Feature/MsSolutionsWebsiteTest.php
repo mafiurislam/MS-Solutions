@@ -276,5 +276,16 @@ class MsSolutionsWebsiteTest extends TestCase
             'Sitemap: https://webgrid.store/sitemap.xml',
             file_get_contents(public_path('robots.txt'))
         );
+
+        // 5. All 8 regional Local SEO city landing pages load cleanly and appear in sitemap.xml
+        $cities = ['habra', 'kolkata', 'barasat', 'ashoknagar', 'madhyamgram', 'murshidabad', 'west-bengal', 'tripura'];
+        foreach ($cities as $city) {
+            $locUrl = '/web-development-company-in-' . $city;
+            $sitemap->assertSee($locUrl, false);
+            $this->get($locUrl)
+                ->assertStatus(200)
+                ->assertSee('application/ld+json', false)
+                ->assertSee('google-site-verification', false);
+        }
     }
 }

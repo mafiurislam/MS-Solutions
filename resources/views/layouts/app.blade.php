@@ -3,9 +3,9 @@
 <head>
     @php
         $seoSiteTitle = $siteSettings['site_title'] ?? 'MS Solutions';
-        $seoDefaultTitle = $seoSiteTitle . ' – Best Website Development, E-Commerce, Digital Marketing, Google Ads & Graphic Design Agency';
-        $seoDefaultDesc = $seoSiteTitle . ' is a top website development, e-commerce store design, digital marketing, Google Ads, SEO, UI/UX & graphic designing agency in Kolkata, India. Build high-converting websites and grow your business online.';
-        $seoDefaultKeywords = 'website development, web development, website design, best web development company, e-commerce website development, nursery website design, digital marketing agency, google ads management, facebook ads, graphic designing, logo design, ui ux design, seo services, custom software development, website developer in kolkata, web development agency india, MS Solutions, webgrid.store';
+        $seoDefaultTitle = 'WebGrid (' . $seoSiteTitle . ') – Best Website Designing & Web Development Company in Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura';
+        $seoDefaultDesc = 'WebGrid (' . $seoSiteTitle . ') is the #1 website designing, web development, e-commerce store, nursery website, digital marketing, Google Ads & graphic designing company serving Habra, Kolkata, Barasat, Ashoknagar, Madhyamgram, Murshidabad, West Bengal & Tripura.';
+        $seoDefaultKeywords = 'WebGrid, MS Solutions, web development company in kolkata, web development company in habra, web development company in barasat, web development company in ashoknagar, web development company in madhyamgram, web development company in murshidabad, web development company in west bengal, web development company in tripura, website designing company in kolkata barasat habra, ecommerce website development, nursery website design, digital marketing agency, google ads management, graphic designing, seo services, webgrid.store';
         $seoCanonicalUrl = url()->current();
         $seoBaseUrl = rtrim(str_contains(request()->getSchemeAndHttpHost(), 'localhost') ? config('app.url', 'https://webgrid.store') : request()->getSchemeAndHttpHost(), '/');
         $seoGoogleBusiness = $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8';
@@ -23,9 +23,10 @@
             '@context' => 'https://schema.org',
             '@graph' => [
                 [
-                    '@type' => ['Organization', 'ProfessionalService'],
+                    '@type' => ['Organization', 'LocalBusiness', 'ProfessionalService'],
                     '@id' => $seoBaseUrl . '/#organization',
-                    'name' => $seoSiteTitle,
+                    'name' => 'WebGrid – ' . $seoSiteTitle,
+                    'alternateName' => ['WebGrid', 'MS Solutions', 'WebGrid Website Designing Web Development Company in Kolkata Barasat Habra'],
                     'url' => $seoBaseUrl . '/',
                     'logo' => [
                         '@type' => 'ImageObject',
@@ -38,12 +39,29 @@
                     'priceRange' => '₹₹',
                     'address' => [
                         '@type' => 'PostalAddress',
-                        'addressLocality' => 'Kolkata',
+                        'addressLocality' => 'Kolkata & Barasat',
                         'addressRegion' => 'West Bengal',
                         'addressCountry' => 'IN',
                         'streetAddress' => $siteSettings['contact_address'] ?? 'Kolkata, West Bengal, India',
                     ],
-                    'areaServed' => ['India', 'Kolkata', 'West Bengal', 'Worldwide'],
+                    'geo' => [
+                        '@type' => 'GeoCoordinates',
+                        'latitude' => 22.8400,
+                        'longitude' => 88.6500,
+                    ],
+                    'areaServed' => [
+                        ['@type' => 'City', 'name' => 'Habra'],
+                        ['@type' => 'City', 'name' => 'Ashoknagar'],
+                        ['@type' => 'City', 'name' => 'Barasat'],
+                        ['@type' => 'City', 'name' => 'Madhyamgram'],
+                        ['@type' => 'City', 'name' => 'Kolkata'],
+                        ['@type' => 'AdministrativeArea', 'name' => 'Murshidabad'],
+                        ['@type' => 'AdministrativeArea', 'name' => 'North 24 Parganas'],
+                        ['@type' => 'State', 'name' => 'West Bengal'],
+                        ['@type' => 'City', 'name' => 'Agartala'],
+                        ['@type' => 'State', 'name' => 'Tripura'],
+                        ['@type' => 'Country', 'name' => 'India'],
+                    ],
                     'sameAs' => $seoSameAs,
                     'hasOfferCatalog' => [
                         '@type' => 'OfferCatalog',
@@ -80,6 +98,10 @@
     <meta name="author" content="{{ $seoSiteTitle }}">
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="geo.region" content="IN-WB">
+    <meta name="geo.placename" content="Kolkata, Barasat, Habra, Ashoknagar, Madhyamgram, Murshidabad, West Bengal, Agartala, Tripura">
+    <meta name="geo.position" content="22.8400;88.6500">
+    <meta name="ICBM" content="22.8400, 88.6500">
     <meta name="theme-color" content="#01D8E1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="whatsapp-number" content="{{ $whatsappNumber ?? '919382559266' }}">
@@ -302,6 +324,23 @@
                                 <li><a href="{{ $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8' }}" target="_blank" rel="noopener"><i class="fab fa-google me-1 text-info"></i> Google Business Profile</a></li>
                             </ul>
                         </div>
+                    </div>
+                </div>
+
+                <!-- Regional SEO Service Areas Links (West Bengal & Tripura) -->
+                <div class="mt-4 pt-4" style="border-top: 1px solid rgba(255,255,255,0.08);">
+                    <div class="small text-uppercase fw-bold text-info mb-2" style="letter-spacing: 0.8px;">
+                        <i class="fa fa-map-marker-alt me-1"></i> Web Development Service Areas Across West Bengal &amp; Tripura
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 small">
+                        <a href="{{ route('location.show', 'habra') }}" class="text-light opacity-75">Web Development in Habra</a> &bull;
+                        <a href="{{ route('location.show', 'kolkata') }}" class="text-light opacity-75">Web Development in Kolkata</a> &bull;
+                        <a href="{{ route('location.show', 'barasat') }}" class="text-light opacity-75">Web Development in Barasat</a> &bull;
+                        <a href="{{ route('location.show', 'ashoknagar') }}" class="text-light opacity-75">Web Development in Ashoknagar</a> &bull;
+                        <a href="{{ route('location.show', 'madhyamgram') }}" class="text-light opacity-75">Web Development in Madhyamgram</a> &bull;
+                        <a href="{{ route('location.show', 'murshidabad') }}" class="text-light opacity-75">Web Development in Murshidabad</a> &bull;
+                        <a href="{{ route('location.show', 'west-bengal') }}" class="text-light opacity-75">Web Development in West Bengal</a> &bull;
+                        <a href="{{ route('location.show', 'tripura') }}" class="text-light opacity-75">Web Development in Tripura &amp; Agartala</a>
                     </div>
                 </div>
             </div>
