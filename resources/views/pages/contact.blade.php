@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Contact Us – MS Solutions')
+@section('title', 'Contact ' . ($siteSettings['site_title'] ?? 'MS Solutions') . ' – Hire Website Developer & Digital Marketing Experts')
+@section('meta_description', 'Contact MS Solutions on WhatsApp, phone, or email to build your business website, e-commerce store, Google Ads campaign, or graphic design project today.')
 
 @section('content')
     @php

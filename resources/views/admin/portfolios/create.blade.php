@@ -37,11 +37,13 @@
                             <input type="number" name="order" class="form-control" placeholder="0" value="{{ old('order', 0) }}">
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Project Image / Thumbnail</label>
-                            <input type="file" name="image" class="form-control" accept="image/*" id="imageInput">
-                            <div class="form-text text-muted">Recommended aspect ratio: 16:9 or 4:3 (JPEG, PNG, WebP)</div>
-                            <div class="mt-2" id="previewContainer" style="display: none;">
-                                <img id="imagePreview" src="#" alt="Preview" class="rounded-3 border border-secondary" style="max-height: 180px; object-fit: cover;">
+                            <label class="form-label"><i class="fa fa-upload text-info me-1"></i> Upload Project Banner Image (From Device)</label>
+                            <div class="upload-dropzone">
+                                <input type="file" name="image" class="form-control" accept="image/png,image/jpeg,image/webp,image/svg+xml" id="imageInput">
+                                <div class="form-text text-muted small mt-1">Direct image upload only (JPEG, PNG, WebP, SVG — max 5MB). Recommended 16:9 banner.</div>
+                                <div class="mt-3" id="previewContainer" style="display: none;">
+                                    <img id="imagePreview" src="#" alt="Preview" class="rounded-3 border border-info" style="max-height: 200px; object-fit: cover;">
+                                </div>
                             </div>
                         </div>
                         <div class="col-12">

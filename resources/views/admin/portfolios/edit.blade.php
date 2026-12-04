@@ -38,12 +38,12 @@
                             <input type="number" name="order" class="form-control" value="{{ old('order', $portfolio->order) }}">
                         </div>
                         <div class="col-12">
-                            <label class="form-label">Project Image / Thumbnail</label>
-                            <div class="d-flex align-items-center gap-3 mb-2">
-                                <img id="imagePreview" src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" class="rounded-3 border border-secondary" style="height: 90px; width: 140px; object-fit: cover;">
-                                <div>
-                                    <input type="file" name="image" class="form-control" accept="image/*" id="imageInput">
-                                    <div class="form-text text-muted">Upload a new image to replace the current one.</div>
+                            <label class="form-label"><i class="fa fa-upload text-info me-1"></i> Upload Project Banner Image (From Device)</label>
+                            <div class="upload-dropzone d-flex align-items-center gap-3 flex-wrap">
+                                <img id="imagePreview" src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" class="rounded-3 border border-info" style="height: 96px; width: 152px; object-fit: cover;">
+                                <div class="flex-grow-1">
+                                    <input type="file" name="image" class="form-control" accept="image/png,image/jpeg,image/webp,image/svg+xml" id="imageInput">
+                                    <div class="form-text text-muted small mt-1">Direct image upload only — choose a file from your device to replace the current banner.</div>
                                 </div>
                             </div>
                         </div>

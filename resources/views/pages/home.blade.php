@@ -1,6 +1,28 @@
 @extends('layouts.app')
 
-@section('title', ($sections['home_hero']->title ?? 'MS Solutions – Professional Web Design & Digital Growth Solutions'))
+@section('title', ($siteSettings['site_title'] ?? 'MS Solutions') . ' – Best Website Development, E-Commerce, Digital Marketing, Google Ads & Graphic Design Agency')
+@section('meta_description', 'Looking for website development, e-commerce website design, nursery online store, digital marketing, Google Ads, SEO or graphic designing? MS Solutions builds high-ranking, fast websites for businesses across Kolkata, India & worldwide.')
+@section('meta_keywords', 'website development, web development, best website developer, e-commerce website development, nursery website development, digital marketing agency, google ads service, facebook ads, graphic designing, ui ux design, seo optimization, kolkata web design, MS Solutions, webgrid.store')
+
+@push('schema')
+@if(isset($faqs) && $faqs->count() > 0)
+@php
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqs->map(fn ($f) => [
+            '@type' => 'Question',
+            'name' => $f->question,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $f->answer,
+            ],
+        ])->values()->all(),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endif
+@endpush
 
 @section('content')
     @php
@@ -29,7 +51,7 @@
                 <p>{{ $hero->subtitle ?? 'We deliver high-impact web development, custom software solutions, digital marketing, and user-centric designs that scale your business online.' }}</p>
                 <div class="btn-group-hero">
                     <a href="{{ $hero->button_link ?? route('contact') }}" class="theme-btn btn-style-one">{{ $hero->button_text ?? 'Get Started Today' }}</a>
-                    <a href="{{ $hero->extra_data['whatsapp_btn_link'] ?? ('https://wa.me/' . ($siteSettings['whatsapp_number'] ?? '919382559266') . '?text=Hi%2C+I+want+to+know+more+about+MS+Solutions+services.') }}" target="_blank" class="theme-btn btn-style-outline">
+                    <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}?text={{ urlencode('Hi, I want to know more about ' . ($siteSettings['site_title'] ?? 'MS Solutions') . ' services.') }}" target="_blank" class="theme-btn btn-style-outline">
                         <i class="fab fa-whatsapp me-2"></i> {{ $hero->extra_data['whatsapp_btn_text'] ?? 'WhatsApp Us' }}
                     </a>
                 </div>
@@ -37,23 +59,70 @@
         </div>
     </section>
 
-    <!-- Recent Work Portfolio Showcase (Moved right after Banner) -->
-    <section class="projects-section-home3" style="padding-top: 60px;">
+    <!-- Recent Work Portfolio Showcase (Shows ALL Featured Websites Directly After Banner) -->
+    <section class="projects-section-home3" id="portfolio-showcase" style="padding-top: 60px;">
         <div class="auto-container">
             <div class="sec-title text-center">
                 <span class="sub-title">{{ $portfolioSec->badge ?? 'OUR PORTFOLIO' }}</span>
-                <h2>{{ $portfolioSec->title ?? 'Our Recent Work' }}</h2>
+                <h2>{{ $portfolioSec->title ?? 'Explore Our Live Website Showcase' }}</h2>
                 @if($portfolioSec && $portfolioSec->subtitle)
-                    <p class="text-muted">{{ $portfolioSec->subtitle }}</p>
+                    <p class="text-muted mx-auto" style="max-width: 720px;">{{ $portfolioSec->subtitle }}</p>
                 @endif
             </div>
-            <div class="row g-4">
+
+            <!-- Interactive Category Filter Pills (All Websites Shown By Default) -->
+            <div class="portfolio-filter-bar mb-4" data-portfolio-filter-group="home">
+                <button type="button" class="portfolio-filter-btn active" data-filter="all">
+                    <i class="fa fa-th-large me-1"></i> All Websites ({{ $portfolios->count() }})
+                </button>
+                <button type="button" class="portfolio-filter-btn" data-filter="nursery">
+                    <i class="fa fa-leaf me-1"></i> Nursery E-Commerce
+                </button>
+                <button type="button" class="portfolio-filter-btn" data-filter="ecommerce">
+                    <i class="fa fa-shopping-bag me-1"></i> E-Commerce Stores
+                </button>
+                <button type="button" class="portfolio-filter-btn" data-filter="interior">
+                    <i class="fa fa-couch me-1"></i> Interior Design
+                </button>
+                <button type="button" class="portfolio-filter-btn" data-filter="travel">
+                    <i class="fa fa-plane-departure me-1"></i> Tours &amp; Travels
+                </button>
+                <button type="button" class="portfolio-filter-btn" data-filter="business">
+                    <i class="fa fa-building me-1"></i> Business &amp; Corporate
+                </button>
+            </div>
+
+            <div class="row g-4" id="home-portfolio-grid">
                 @forelse($portfolios as $portfolio)
-                    <div class="col-lg-4 col-md-6">
+                    @php
+                        $catLower = strtolower($portfolio->category ?? '');
+                        $filterTags = 'all';
+                        if (str_contains($catLower, 'nursery')) {
+                            $filterTags .= ' nursery ecommerce';
+                        } elseif (str_contains($catLower, 'commerce') || str_contains($catLower, 'retail') || str_contains($catLower, 'hypermarket') || str_contains($catLower, 'jewelry')) {
+                            $filterTags .= ' ecommerce';
+                        }
+                        if (str_contains($catLower, 'interior')) {
+                            $filterTags .= ' interior business';
+                        }
+                        if (str_contains($catLower, 'travel') || str_contains($catLower, 'tour') || str_contains($catLower, 'transport')) {
+                            $filterTags .= ' travel business';
+                        }
+                        if (str_contains($catLower, 'business') || str_contains($catLower, 'real estate') || str_contains($catLower, 'health') || str_contains($catLower, 'ngo') || str_contains($catLower, 'charity') || str_contains($catLower, 'corporate')) {
+                            $filterTags .= ' business';
+                        }
+                    @endphp
+                    <div class="col-lg-4 col-md-6 portfolio-grid-item" data-groups="{{ $filterTags }}">
                         <a href="{{ $portfolio->project_url ?? '#' }}" target="_blank" rel="noopener noreferrer" class="project-block-home3">
-                            <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}">
+                            <span class="portfolio-cat-pill">{{ $portfolio->category }}</span>
+                            <img src="{{ $portfolio->image_url }}" alt="{{ $portfolio->title }}" loading="lazy">
                             <div class="caption-box">
-                                <h4>{{ $portfolio->title }}</h4>
+                                <div class="caption-text">
+                                    <h4>{{ $portfolio->title }}</h4>
+                                    @if($portfolio->description)
+                                        <p class="caption-desc">{{ \Illuminate\Support\Str::limit($portfolio->description, 68) }}</p>
+                                    @endif
+                                </div>
                                 <span class="visit-btn">Visit Site <i class="fa fa-external-link-alt"></i></span>
                             </div>
                         </a>
@@ -205,7 +274,7 @@
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">JS</div><div class="tech-info"><div class="tech-name">React / Vue</div><div class="tech-subtitle">Dynamic Interfaces</div></div></div></div>
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">SQL</div><div class="tech-info"><div class="tech-name">MySQL / SQLite</div><div class="tech-subtitle">Database Design</div></div></div></div>
                             </div>
-                            <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+Web+Development+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                            <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+Web+Development+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                         </div>
 
                         <!-- Tab 2: Marketing -->
@@ -218,7 +287,7 @@
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">EM</div><div class="tech-info"><div class="tech-name">Email Marketing</div><div class="tech-subtitle">Automation & Funnels</div></div></div></div>
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">AN</div><div class="tech-info"><div class="tech-name">Google Analytics 4</div><div class="tech-subtitle">Conversion Tracking</div></div></div></div>
                             </div>
-                            <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+Digital+Marketing+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                            <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+Digital+Marketing+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                         </div>
 
                         <!-- Tab 3: UI/UX -->
@@ -231,7 +300,7 @@
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">DS</div><div class="tech-info"><div class="tech-name">Design Systems</div><div class="tech-subtitle">Consistent UI Libraries</div></div></div></div>
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">MR</div><div class="tech-info"><div class="tech-name">Mobile First Design</div><div class="tech-subtitle">Responsive Grids</div></div></div></div>
                             </div>
-                            <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+UI/UX+Designing+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                            <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+UI/UX+Designing+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                         </div>
 
                         <!-- Tab 4: SEO -->
@@ -244,7 +313,7 @@
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">OP</div><div class="tech-info"><div class="tech-name">On-Page Schema</div><div class="tech-subtitle">Structured JSON-LD Data</div></div></div></div>
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">CW</div><div class="tech-info"><div class="tech-name">Core Web Vitals</div><div class="tech-subtitle">Page Speed & Optimization</div></div></div></div>
                             </div>
-                            <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+SEO+Optimization+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                            <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+SEO+Optimization+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                         </div>
 
                         <!-- Tab 5: Security -->
@@ -257,7 +326,7 @@
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">SN</div><div class="tech-info"><div class="tech-name">Snyk</div><div class="tech-subtitle">Vulnerability Scan</div></div></div></div>
                                 <div class="col-md-6"><div class="tech-card"><div class="tech-logo">FW</div><div class="tech-info"><div class="tech-name">Firewall Guard</div><div class="tech-subtitle">System Shield</div></div></div></div>
                             </div>
-                            <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+Security+System+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+                            <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}?text=Hi%2C+I+am+interested+in+Security+System+service." target="_blank" class="premium-btn-whatsapp"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
                         </div>
                     </div>
                 </div>

@@ -2,74 +2,133 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Portfolio;
-use App\Models\PageSection;
-use App\Models\Service;
-use App\Models\Testimonial;
-use App\Models\Faq;
 use App\Models\Blog;
+use App\Models\Faq;
+use App\Models\PageSection;
+use App\Models\Portfolio;
+use App\Models\Service;
 use App\Models\SiteSetting;
+use App\Models\Testimonial;
+use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Str;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        // 1. Admin User
+        // 1. Admin User (Default Username: admin12345, Default Password: admin123 — editable anytime from Admin Dashboard)
         User::updateOrCreate(
-            ['username' => 'Mafiur'],
+            ['username' => 'admin12345'],
             [
-                'name' => 'Mafiur',
-                'email' => 'mafiur@mssolutions.com',
-                'password' => Hash::make('12345678'),
+                'name' => 'Admin',
+                'email' => 'admin@mssolutions.com',
+                'password' => Hash::make('admin123'),
                 'is_admin' => true,
             ]
         );
 
-        // 2. Portfolios
+        // 2. Portfolios (19 Curated Websites: 5 Nursery E-Commerce + 7 Diverse E-Commerce + 7 Interior, Travel & Business Websites)
         $portfolios = [
             [
-                'title' => 'Sundarban Safari Tours',
-                'slug' => 'sundarban-safari-tours',
-                'category' => 'Travel & Tourism',
-                'image' => 'images/portfolio_sundarban.png',
-                'project_url' => 'https://sundarbansafaritours.com/',
-                'description' => 'A premier wildlife safari and eco-tourism booking portal built with modern booking workflows and high responsiveness.',
+                'title' => 'Asha Nursery E-Store',
+                'slug' => 'asha-nursery-e-store',
+                'category' => 'Nursery E-Commerce',
+                'image' => 'images/portfolio_asha_nursery.png',
+                'project_url' => 'https://ashanursery.com/',
+                'description' => 'Online plant nursery catalog and gardening e-commerce storefront with seamless ordering and pan-India delivery.',
                 'is_featured' => true,
                 'order' => 1,
             ],
             [
-                'title' => 'Kolkata Fast Travels',
-                'slug' => 'kolkata-fast-travels',
-                'category' => 'Transport & Booking',
-                'image' => 'images/portfolio_kolkata_travels.png',
-                'project_url' => 'https://kolkatafasttravels.com/',
-                'description' => 'Cab booking and inter-city tour service website with instant fare calculation and quick WhatsApp reservation.',
+                'title' => 'Ugaoo Plant Store',
+                'slug' => 'ugaoo-plant-store',
+                'category' => 'Nursery E-Commerce',
+                'image' => 'images/portfolio_ugaoo.jpg',
+                'project_url' => 'https://www.ugaoo.com/',
+                'description' => 'India’s leading online indoor plant nursery featuring ceramic planters, organic seeds, and curated green gifting.',
                 'is_featured' => true,
                 'order' => 2,
             ],
             [
-                'title' => 'Asha Nursery E-Store',
-                'slug' => 'asha-nursery-e-store',
-                'category' => 'E-Commerce',
-                'image' => 'images/portfolio_asha_nursery.png',
-                'project_url' => 'https://ashanursery.com/',
-                'description' => 'Online nursery plant catalog and gardening ecommerce experience with integrated ordering and shipping details.',
+                'title' => 'Nurserylive Garden Store',
+                'slug' => 'nurserylive-garden-store',
+                'category' => 'Nursery E-Commerce',
+                'image' => 'images/portfolio_nurserylive.jpg',
+                'project_url' => 'https://nurserylive.com/',
+                'description' => 'Massive gardening e-commerce marketplace offering 6,000+ live plants, vegetable seeds, bulbs, and DIY gardening kits.',
                 'is_featured' => true,
                 'order' => 3,
             ],
             [
-                'title' => 'Smile Foundation India',
-                'slug' => 'smile-foundation-india',
-                'category' => 'NGO & Charity',
-                'image' => 'images/portfolio_smile_foundation.png',
-                'project_url' => 'https://www.smilefoundationindia.org/',
-                'description' => 'Comprehensive social welfare platform promoting child education, healthcare outreach, and transparent donations.',
+                'title' => 'Urvann Online Nursery',
+                'slug' => 'urvann-online-nursery',
+                'category' => 'Nursery E-Commerce',
+                'image' => 'images/portfolio_urvann.jpg',
+                'project_url' => 'https://www.urvann.com/',
+                'description' => 'Hyper-local online plant nursery with fresh next-day delivery for indoor, flowering, and balcony plants.',
                 'is_featured' => true,
                 'order' => 4,
+            ],
+            [
+                'title' => 'Kyari Smart Planters',
+                'slug' => 'kyari-smart-planters',
+                'category' => 'Nursery E-Commerce',
+                'image' => 'images/portfolio_kyari.jpg',
+                'project_url' => 'https://kyari.co/',
+                'description' => 'Modern D2C indoor plant and self-watering smart planter e-commerce store designed for effortless home greenery.',
+                'is_featured' => true,
+                'order' => 5,
+            ],
+            [
+                'title' => 'Pepperfry Furniture Store',
+                'slug' => 'pepperfry-furniture-store',
+                'category' => 'Furniture E-Commerce',
+                'image' => 'images/portfolio_pepperfry.jpg',
+                'project_url' => 'https://www.pepperfry.com/',
+                'description' => 'Premier online furniture, modular lighting, and contemporary home decor e-commerce marketplace.',
+                'is_featured' => true,
+                'order' => 6,
+            ],
+            [
+                'title' => 'Fabindia Organic & Ethnic',
+                'slug' => 'fabindia-organic-ethnic',
+                'category' => 'Organic E-Commerce',
+                'image' => 'images/portfolio_fabindia.jpg',
+                'project_url' => 'https://www.fabindia.com/',
+                'description' => 'Heritage Indian lifestyle e-commerce store featuring handcrafted apparel, organic foods, home linens, and natural wellness.',
+                'is_featured' => true,
+                'order' => 7,
+            ],
+            [
+                'title' => 'Nykaa Beauty & Wellness',
+                'slug' => 'nykaa-beauty-wellness',
+                'category' => 'Beauty E-Commerce',
+                'image' => 'images/portfolio_nykaa.jpg',
+                'project_url' => 'https://www.nykaa.com/',
+                'description' => 'Leading beauty, skincare, and clean organic cosmetics e-commerce destination with personalized product discovery.',
+                'is_featured' => true,
+                'order' => 8,
+            ],
+            [
+                'title' => 'Jaypore Artisanal Boutique',
+                'slug' => 'jaypore-artisanal-boutique',
+                'category' => 'Handcrafted E-Commerce',
+                'image' => 'images/portfolio_jaypore.jpg',
+                'project_url' => 'https://www.jaypore.com/',
+                'description' => 'Curated artisanal e-commerce storefront showcasing handcrafted silver jewelry, handloom fabrics, and contemporary decor.',
+                'is_featured' => true,
+                'order' => 9,
+            ],
+            [
+                'title' => 'CaratLane Fine Jewelry',
+                'slug' => 'caratlane-fine-jewelry',
+                'category' => 'Jewelry E-Commerce',
+                'image' => 'images/portfolio_caratlane.jpg',
+                'project_url' => 'https://www.caratlane.com/',
+                'description' => 'Digital-first fine gold and diamond jewelry e-commerce store with filterable collections and virtual try-on experience.',
+                'is_featured' => true,
+                'order' => 10,
             ],
             [
                 'title' => 'Kisna Diamond & Jewelry',
@@ -79,22 +138,92 @@ class DatabaseSeeder extends Seeder
                 'project_url' => 'https://www.kisna.com/',
                 'description' => 'Luxury certified diamond and gold jewelry storefront featuring rich product showcases and filterable catalogs.',
                 'is_featured' => true,
-                'order' => 5,
+                'order' => 11,
             ],
             [
                 'title' => 'SPAR India Hypermarket',
                 'slug' => 'spar-india-hypermarket',
-                'category' => 'Retail Hypermarket',
+                'category' => 'Retail E-Commerce',
                 'image' => 'images/portfolio_spar_india.png',
                 'project_url' => 'https://www.sparindia.com/',
-                'description' => 'Hypermarket online presence displaying weekly deals, department categories, store locators, and customer loyalty promotions.',
+                'description' => 'Hypermarket e-commerce presence displaying weekly deals, department categories, store locators, and loyalty promotions.',
                 'is_featured' => true,
-                'order' => 6,
+                'order' => 12,
+            ],
+            [
+                'title' => 'HomeLane Modular Interiors',
+                'slug' => 'homelane-modular-interiors',
+                'category' => 'Interior Design',
+                'image' => 'images/portfolio_homelane.jpg',
+                'project_url' => 'https://www.homelane.com/',
+                'description' => 'Tech-enabled modern home interior design business website with modular kitchen & wardrobe galleries and instant quotes.',
+                'is_featured' => true,
+                'order' => 13,
+            ],
+            [
+                'title' => 'Sundarban Safari Tours',
+                'slug' => 'sundarban-safari-tours',
+                'category' => 'Tours & Travels',
+                'image' => 'images/portfolio_sundarban.png',
+                'project_url' => 'https://sundarbansafaritours.com/',
+                'description' => 'A premier wildlife safari and eco-tourism booking portal built with modern booking workflows and high responsiveness.',
+                'is_featured' => true,
+                'order' => 14,
+            ],
+            [
+                'title' => 'Kolkata Fast Travels',
+                'slug' => 'kolkata-fast-travels',
+                'category' => 'Tours & Travels',
+                'image' => 'images/portfolio_kolkata_travels.png',
+                'project_url' => 'https://kolkatafasttravels.com/',
+                'description' => 'Cab booking and inter-city tour service website with instant fare calculation and quick WhatsApp reservation.',
+                'is_featured' => true,
+                'order' => 15,
+            ],
+            [
+                'title' => 'Thrillophilia Adventure Tours',
+                'slug' => 'thrillophilia-adventure-tours',
+                'category' => 'Tours & Travels',
+                'image' => 'images/portfolio_thrillophilia.jpg',
+                'project_url' => 'https://www.thrillophilia.com/',
+                'description' => 'Experiential tours and adventure travel booking platform offering curated holidays, treks, and global activity packages.',
+                'is_featured' => true,
+                'order' => 16,
+            ],
+            [
+                'title' => 'Square Yards Real Estate',
+                'slug' => 'square-yards-real-estate',
+                'category' => 'Real Estate Business',
+                'image' => 'images/portfolio_squareyards.jpg',
+                'project_url' => 'https://www.squareyards.com/',
+                'description' => 'Full-stack corporate PropTech portal for luxury residential and commercial property discovery and mortgage advisory.',
+                'is_featured' => true,
+                'order' => 17,
+            ],
+            [
+                'title' => 'Practo Healthcare Portal',
+                'slug' => 'practo-healthcare-portal',
+                'category' => 'Healthcare Business',
+                'image' => 'images/portfolio_practo.jpg',
+                'project_url' => 'https://www.practo.com/',
+                'description' => 'Comprehensive healthcare business website enabling doctor discovery, instant clinic appointments, and online consultations.',
+                'is_featured' => true,
+                'order' => 18,
+            ],
+            [
+                'title' => 'Smile Foundation India',
+                'slug' => 'smile-foundation-india',
+                'category' => 'NGO & Charity',
+                'image' => 'images/portfolio_smile_foundation.png',
+                'project_url' => 'https://www.smilefoundationindia.org/',
+                'description' => 'Comprehensive social welfare platform promoting child education, healthcare outreach, and transparent donations.',
+                'is_featured' => true,
+                'order' => 19,
             ],
         ];
 
         foreach ($portfolios as $p) {
-            Portfolio::updateOrCreate(['title' => $p['title']], $p);
+            Portfolio::updateOrCreate(['slug' => $p['slug']], $p);
         }
 
         // 3. Page Sections
@@ -111,7 +240,6 @@ class DatabaseSeeder extends Seeder
                 'button_link' => '/contact',
                 'extra_data' => [
                     'whatsapp_btn_text' => 'WhatsApp Us',
-                    'whatsapp_btn_link' => 'https://wa.me/919382559266?text=Hi%2C+I+want+to+know+more+about+MS+Solutions+services.',
                 ],
                 'order' => 1,
             ],
@@ -121,8 +249,8 @@ class DatabaseSeeder extends Seeder
                 'section_key' => 'home_portfolio',
                 'section_name' => 'Recent Portfolio Showcase',
                 'badge' => 'OUR PORTFOLIO',
-                'title' => 'Our Recent Work',
-                'subtitle' => 'Take a look at custom web applications, e-commerce stores, and digital campaigns we have delivered.',
+                'title' => 'Explore Our Live Website Showcase',
+                'subtitle' => 'Browse our complete collection of Nursery E-Commerce, Online Stores, Interior Design, Tours & Travels, Real Estate, and Corporate Business websites.',
                 'order' => 2,
             ],
             // HOME: 5 Core Feature Blocks
@@ -140,7 +268,7 @@ class DatabaseSeeder extends Seeder
                         ['icon' => 'fa fa-shield-alt', 'title' => 'Security System', 'text' => 'Advanced enterprise web security and protection.'],
                         ['icon' => 'fa fa-paint-brush', 'title' => 'UI/UX Designing', 'text' => 'Intuitive, modern interfaces built for user engagement.'],
                         ['icon' => 'fa fa-chart-line', 'title' => 'Data Analysis', 'text' => 'Actionable business intelligence and performance data.'],
-                    ]
+                    ],
                 ],
                 'order' => 3,
             ],
@@ -211,7 +339,7 @@ class DatabaseSeeder extends Seeder
                 'section_name' => 'Client Logos Section',
                 'title' => 'Trusted By Leading Companies',
                 'extra_data' => [
-                    'clients' => ['TechStart', 'DigitalHub', 'GrowthAgency', 'EduTech Pro', 'GlobalConnect']
+                    'clients' => ['TechStart', 'DigitalHub', 'GrowthAgency', 'EduTech Pro', 'GlobalConnect'],
                 ],
                 'order' => 9,
             ],
@@ -258,7 +386,7 @@ class DatabaseSeeder extends Seeder
                 'section_name' => 'Portfolios Page Banner',
                 'badge' => 'Our Work',
                 'title' => 'Recent Projects & Portfolios',
-                'subtitle' => "Take a look at some of the recent custom web applications, e-commerce stores, and digital campaigns we've built.",
+                'subtitle' => 'Explore our full catalog of Nursery E-Commerce stores, Online Marketplaces, Interior Design, Tours & Travels, Real Estate, and Corporate Business websites.',
                 'order' => 1,
             ],
             // BLOG PAGE: Hero
@@ -298,7 +426,7 @@ class DatabaseSeeder extends Seeder
                 'section_name' => 'Contact Page Banner',
                 'badge' => 'Reach Out',
                 'title' => 'Contact MS Solutions',
-                'subtitle' => "We are available 24/7 to discuss your project requirements and offer customized digital proposals.",
+                'subtitle' => 'We are available 24/7 to discuss your project requirements and offer customized digital proposals.',
                 'order' => 1,
             ],
         ];
@@ -307,14 +435,14 @@ class DatabaseSeeder extends Seeder
             PageSection::updateOrCreate(['section_key' => $sec['section_key']], $sec);
         }
 
-        // 4. Services
+        // 4. Services (quote_link left null so they automatically use the dynamic WhatsApp number from Site Settings)
         $services = [
             [
                 'title' => 'Website Development',
                 'slug' => 'website-development',
                 'icon' => 'fa fa-code',
                 'short_description' => 'High-speed, responsive, custom-coded websites built with modern frameworks and robust CMS backend management.',
-                'quote_link' => 'https://wa.me/919382559266?text=Hi%2C+I+am+interested+in+Web+Development+service.',
+                'quote_link' => null,
                 'order' => 1,
             ],
             [
@@ -322,7 +450,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'digital-marketing',
                 'icon' => 'fa fa-bullhorn',
                 'short_description' => 'Comprehensive marketing strategies including Google Ads, Facebook/Instagram campaigns, and brand growth tactics.',
-                'quote_link' => 'https://wa.me/919382559266?text=Hi%2C+I+am+interested+in+Digital+Marketing+service.',
+                'quote_link' => null,
                 'order' => 2,
             ],
             [
@@ -330,7 +458,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'ui-ux-designing',
                 'icon' => 'fa fa-paint-brush',
                 'short_description' => 'User-first interface designs and interactive prototypes that engage visitors and maximize customer retention.',
-                'quote_link' => 'https://wa.me/919382559266?text=Hi%2C+I+am+interested+in+UI/UX+Designing+service.',
+                'quote_link' => null,
                 'order' => 3,
             ],
             [
@@ -338,7 +466,7 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'seo-optimization',
                 'icon' => 'fa fa-search',
                 'short_description' => 'On-page and technical SEO to boost your organic search ranking on Google, driving qualified customer leads.',
-                'quote_link' => 'https://wa.me/919382559266?text=Hi%2C+I+am+interested+in+SEO+Optimization+service.',
+                'quote_link' => null,
                 'order' => 4,
             ],
             [
@@ -346,16 +474,32 @@ class DatabaseSeeder extends Seeder
                 'slug' => 'security-systems',
                 'icon' => 'fa fa-shield-alt',
                 'short_description' => 'Enterprise security audits, SSL certificate deployment, DDoS shielding, and automated vulnerability scanning.',
-                'quote_link' => 'https://wa.me/919382559266?text=Hi%2C+I+am+interested+in+Security+Systems+service.',
+                'quote_link' => null,
                 'order' => 5,
+            ],
+            [
+                'title' => 'Google Ads & PPC Advertising',
+                'slug' => 'google-ads-ppc-advertising',
+                'icon' => 'fab fa-google',
+                'short_description' => 'High-ROI Google Search Ads, Display Ads, YouTube Ads, and local lead generation campaigns engineered to rank your business at the top.',
+                'quote_link' => null,
+                'order' => 6,
+            ],
+            [
+                'title' => 'Graphic Designing & Branding',
+                'slug' => 'graphic-designing-branding',
+                'icon' => 'fa fa-pen-nib',
+                'short_description' => 'Creative logo design, social media creatives, ad banners, brochures, and complete visual brand identity packages.',
+                'quote_link' => null,
+                'order' => 7,
             ],
             [
                 'title' => 'Custom Software Solutions',
                 'slug' => 'custom-software-solutions',
                 'icon' => 'fa fa-cogs',
                 'short_description' => 'Tailored software, CRM/ERP integrations, and API backends built to automate your business operations.',
-                'quote_link' => 'https://wa.me/919382559266?text=Hi%2C+I+am+interested+in+Custom+Software+service.',
-                'order' => 6,
+                'quote_link' => null,
+                'order' => 8,
             ],
         ];
 
@@ -487,7 +631,8 @@ class DatabaseSeeder extends Seeder
             'twitter_url' => 'https://twitter.com',
             'instagram_url' => 'https://instagram.com',
             'linkedin_url' => 'https://linkedin.com',
-            'footer_about' => 'MS Solutions is a trusted digital agency offering web development, UI/UX designing, digital marketing, and software solutions. We help businesses expand online with scalable technology and expert support.',
+            'google_business_url' => 'https://share.google/Bc6DZHncWPwNP9hy8',
+            'footer_about' => 'MS Solutions is a trusted digital agency offering website development, e-commerce stores, digital marketing, Google Ads, graphic designing, UI/UX design, and SEO services. We help businesses grow online with scalable technology and dedicated support.',
             'copyright_text' => '© 2026 MS Solutions. All Rights Reserved.',
         ];
 

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Our Blog & News – MS Solutions')
+@section('title', 'Web Development, SEO & Digital Marketing Blog – ' . ($siteSettings['site_title'] ?? 'MS Solutions'))
+@section('meta_description', 'Read expert guides on website design, e-commerce growth, Google Ads, SEO optimization, and social media marketing from MS Solutions.')
 
 @section('content')
     @php

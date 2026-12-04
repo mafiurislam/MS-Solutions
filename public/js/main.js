@@ -106,7 +106,8 @@ document.addEventListener('DOMContentLoaded', function () {
                 `*Budget:* ${encodeURIComponent(budget)}%0A` +
                 `*Message:* ${encodeURIComponent(message)}`;
 
-            const whatsappUrl = `https://wa.me/919382559266?text=${waMessage}`;
+            const waNumber = (document.querySelector('meta[name="whatsapp-number"]')?.getAttribute('content') || '919382559266').replace(/[^0-9]/g, '') || '919382559266';
+            const whatsappUrl = `https://wa.me/${waNumber}?text=${waMessage}`;
             window.open(whatsappUrl, '_blank');
 
             // Reset form and show visual feedback
@@ -125,5 +126,30 @@ document.addEventListener('DOMContentLoaded', function () {
             }
         });
     }
+
+    // 5. Interactive Portfolio Category Filter (Home & Portfolios Pages)
+    const filterBars = document.querySelectorAll('.portfolio-filter-bar');
+    filterBars.forEach(bar => {
+        const buttons = bar.querySelectorAll('.portfolio-filter-btn');
+        const section = bar.closest('section');
+        const items = section ? section.querySelectorAll('.portfolio-grid-item') : document.querySelectorAll('.portfolio-grid-item');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', function () {
+                const filter = this.getAttribute('data-filter') || 'all';
+                buttons.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+
+                items.forEach(item => {
+                    const groups = (item.getAttribute('data-groups') || 'all').split(/\s+/);
+                    if (filter === 'all' || groups.includes(filter)) {
+                        item.classList.remove('is-hidden');
+                    } else {
+                        item.classList.add('is-hidden');
+                    }
+                });
+            });
+        });
+    });
 
 });

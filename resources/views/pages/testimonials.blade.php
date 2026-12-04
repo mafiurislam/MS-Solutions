@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
-@section('title', 'Client Testimonials – MS Solutions')
+@section('title', 'Client Reviews & Testimonials – ' . ($siteSettings['site_title'] ?? 'MS Solutions'))
+@section('meta_description', 'Read verified client reviews and success stories from businesses who built websites and ran digital marketing & Google Ads campaigns with MS Solutions.')
 
 @section('content')
     @php

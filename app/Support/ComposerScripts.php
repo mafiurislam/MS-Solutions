@@ -17,11 +17,15 @@ class ComposerScripts
      */
     public static function postAutoloadDump(Event $event): void
     {
-        $vendorDir = $event->getComposer()->getConfig()->get('vendor-dir');
-        $autoloadFile = $vendorDir.'/autoload.php';
+        try {
+            $vendorDir = $event->getComposer()->getConfig()->get('vendor-dir');
+            $autoloadFile = $vendorDir.'/autoload.php';
 
-        if (is_file($autoloadFile)) {
-            require_once $autoloadFile;
+            if (is_file($autoloadFile)) {
+                require_once $autoloadFile;
+            }
+        } catch (Throwable $e) {
+            $event->getIO()->write('<comment>Skipping autoload preload: '.$e->getMessage().'</comment>');
         }
 
         try {
@@ -32,6 +36,7 @@ class ComposerScripts
 
         static::ensureDirectories();
         static::ensureEnv($event);
+        static::ensureSqliteDatabase();
         static::discoverPackagesInProcess($event);
     }
 
@@ -65,24 +70,52 @@ class ComposerScripts
     }
 
     /**
-     * Ensure required Laravel storage and cache directories exist.
+     * Ensure required Laravel storage and cache directories exist with writable permissions.
      */
     protected static function ensureDirectories(): void
     {
-        $basePath = getcwd();
-        $dirs = [
-            $basePath.'/bootstrap/cache',
-            $basePath.'/storage/app/public/portfolios',
-            $basePath.'/storage/framework/cache/data',
-            $basePath.'/storage/framework/sessions',
-            $basePath.'/storage/framework/views',
-            $basePath.'/storage/logs',
-        ];
+        try {
+            $basePath = getcwd();
+            $dirs = [
+                $basePath.'/bootstrap/cache',
+                $basePath.'/database',
+                $basePath.'/storage/app/private',
+                $basePath.'/storage/app/public/portfolios',
+                $basePath.'/storage/app/public/branding',
+                $basePath.'/storage/app/public/blogs',
+                $basePath.'/storage/app/public/sections',
+                $basePath.'/storage/framework/cache/data',
+                $basePath.'/storage/framework/cache/locks',
+                $basePath.'/storage/framework/sessions',
+                $basePath.'/storage/framework/testing',
+                $basePath.'/storage/framework/views',
+                $basePath.'/storage/logs',
+            ];
 
-        foreach ($dirs as $dir) {
-            if (! is_dir($dir)) {
-                @mkdir($dir, 0775, true);
+            foreach ($dirs as $dir) {
+                if (! is_dir($dir)) {
+                    @mkdir($dir, 0775, true);
+                }
+                @chmod($dir, 0775);
             }
+        } catch (Throwable) {
+            // Never fail Composer installation due to directory chmod restrictions
+        }
+    }
+
+    /**
+     * Ensure SQLite database file exists and is writable when SQLite is configured.
+     */
+    protected static function ensureSqliteDatabase(): void
+    {
+        try {
+            $sqlitePath = getcwd().'/database/database.sqlite';
+            if (! is_file($sqlitePath)) {
+                @touch($sqlitePath);
+            }
+            @chmod($sqlitePath, 0664);
+        } catch (Throwable) {
+            // Ignore on hosts using external MySQL
         }
     }
 
@@ -95,7 +128,13 @@ class ComposerScripts
             $basePath = getcwd();
             $laravel = new Application($basePath);
             $manifestPath = $laravel->getCachedPackagesPath();
+            $servicesPath = $laravel->getCachedServicesPath();
             $cacheDir = dirname($manifestPath);
+
+            // Clear stale cached service manifests from previous dev/prod builds
+            if (is_file($servicesPath)) {
+                @unlink($servicesPath);
+            }
 
             if (is_dir($cacheDir) && is_writable($cacheDir)) {
                 $manifest = new PackageManifest(

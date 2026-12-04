@@ -18,9 +18,20 @@ use Illuminate\Support\Facades\Route;
 | Public Storage Fallback (for hosts where storage:link symlink is unavailable)
 |--------------------------------------------------------------------------
 */
-Route::get('/storage/portfolios/{filename}', [FrontendController::class, 'storagePortfolio'])
+Route::get('/storage/{folder}/{filename}', [FrontendController::class, 'storageFile'])
+    ->where('folder', 'portfolios|branding|blogs|sections')
     ->where('filename', '[A-Za-z0-9._-]+')
-    ->name('storage.portfolio');
+    ->name('storage.file');
+
+/*
+|--------------------------------------------------------------------------
+| SEO & Google Search Console Verification Routes
+|--------------------------------------------------------------------------
+*/
+Route::get('/google1d0432d1e258d46e.html', [FrontendController::class, 'googleVerification'])
+    ->name('google.verification');
+Route::get('/sitemap.xml', [FrontendController::class, 'sitemap'])
+    ->name('sitemap');
 
 /*
 |--------------------------------------------------------------------------
@@ -77,7 +88,8 @@ Route::middleware(['auth'])->prefix('admin')->name('admin.')->group(function () 
     Route::get('/messages/{message}', [AdminMessageController::class, 'show'])->name('messages.show');
     Route::delete('/messages/{message}', [AdminMessageController::class, 'destroy'])->name('messages.destroy');
 
-    // Site Settings
+    // Site Settings & Admin Account Credentials
     Route::get('/settings', [AdminSettingController::class, 'index'])->name('settings.index');
     Route::post('/settings', [AdminSettingController::class, 'update'])->name('settings.update');
+    Route::post('/settings/credentials', [AdminSettingController::class, 'updateCredentials'])->name('settings.credentials');
 });

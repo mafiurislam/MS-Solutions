@@ -4,6 +4,10 @@
     # Block access to hidden files (.env, .git, etc.)
     RewriteRule ^\. - [F,L]
 
+    # Block direct access to sensitive Laravel root files & directories (allow /storage/* for public media fallback)
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|tests|vendor)(/|$) - [F,L]
+    RewriteRule ^(artisan|composer\.json|composer\.lock|package\.json|package-lock\.json|phpunit\.xml)$ - [F,L]
+
     # Route all requests to the Laravel public/ directory (for Hostinger public_html deployment)
     RewriteCond %{REQUEST_URI} !^/public/
     RewriteRule ^(.*)$ public/$1 [L]

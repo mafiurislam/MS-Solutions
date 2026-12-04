@@ -3,13 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin Login – MS Solutions</title>
+    <title>Admin Login – {{ $siteSettings['site_title'] ?? 'MS Solutions' }}</title>
 
     <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}?v=1">
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon.png') }}?v=1">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=1">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.svg') }}?v=1">
+    <link rel="icon" href="{{ $siteFaviconUrl ?? asset('images/favicon.png') }}">
+    <link rel="shortcut icon" href="{{ $siteFaviconUrl ?? asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ $siteLogoUrl ?? asset('images/logo.svg') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -18,15 +17,17 @@
 
     <style>
         :root {
-            --primary: #01D8E1;
-            --primary-dark: #00a8af;
-            --bg-dark: #0b1120;
-            --card-dark: rgba(17, 24, 39, 0.85);
-            --border-glow: rgba(1, 216, 225, 0.25);
+            --primary: #06e2eb;
+            --bg-dark: #0b1124;
+            --card-dark: rgba(18, 27, 50, 0.88);
+            --border-glow: rgba(6, 226, 235, 0.28);
         }
         body {
             font-family: 'Lexend', sans-serif;
-            background: radial-gradient(circle at top right, #0f2b38 0%, #0b1120 60%, #050811 100%);
+            background:
+                radial-gradient(circle at top right, rgba(139, 92, 246, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at bottom left, rgba(6, 226, 235, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at center, #111b36 0%, #070b18 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
@@ -38,91 +39,91 @@
         }
         .glow-blob {
             position: absolute;
-            width: 400px;
-            height: 400px;
-            background: radial-gradient(circle, rgba(1, 216, 225, 0.15) 0%, transparent 70%);
+            width: 420px;
+            height: 420px;
             border-radius: 50%;
             pointer-events: none;
-            filter: blur(40px);
+            filter: blur(55px);
         }
-        .blob-1 { top: -100px; right: -100px; }
-        .blob-2 { bottom: -100px; left: -100px; }
+        .blob-1 { top: -120px; right: -100px; background: radial-gradient(circle, rgba(236, 72, 153, 0.22) 0%, transparent 70%); }
+        .blob-2 { bottom: -120px; left: -100px; background: radial-gradient(circle, rgba(6, 226, 235, 0.22) 0%, transparent 70%); }
 
         .login-card {
             background: var(--card-dark);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border: 1px solid var(--border-glow);
             border-radius: 24px;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(1, 216, 225, 0.1);
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.55), 0 0 36px rgba(99, 102, 241, 0.16);
             width: 100%;
-            max-width: 460px;
-            padding: 40px;
+            max-width: 450px;
+            padding: 38px;
             position: relative;
             z-index: 10;
         }
         .brand-logo-wrap {
             text-align: center;
-            margin-bottom: 28px;
+            margin-bottom: 26px;
         }
-        .brand-logo-wrap img {
+        .brand-logo-pill {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.96);
+            padding: 10px 20px;
+            border-radius: 16px;
+            box-shadow: 0 8px 24px rgba(6, 226, 235, 0.2);
+        }
+        .brand-logo-pill img {
+            max-height: 44px;
             max-width: 180px;
-            filter: drop-shadow(0 0 12px rgba(1, 216, 225, 0.3));
+            object-fit: contain;
         }
         .form-control {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             color: #fff;
             padding: 12px 16px;
             border-radius: 12px;
             font-size: 0.95rem;
-            transition: all 0.3s ease;
+            transition: all 0.25s ease;
         }
         .form-control:focus {
-            background: rgba(30, 41, 59, 0.95);
+            background: rgba(15, 23, 42, 0.98);
             border-color: var(--primary);
-            box-shadow: 0 0 0 3px rgba(1, 216, 225, 0.25);
+            box-shadow: 0 0 0 3px rgba(6, 226, 235, 0.22);
             color: #fff;
         }
         .form-control::placeholder {
             color: #94a3b8;
         }
         .input-group-text {
-            background: rgba(30, 41, 59, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.14);
             border-right: none;
             color: var(--primary);
             border-radius: 12px 0 0 12px;
         }
         .input-group .form-control {
             border-left: none;
-            border-radius: 0 12px 12px 0;
         }
         .btn-login {
-            background: linear-gradient(135deg, #01D8E1 0%, #009ca3 100%);
+            background: linear-gradient(135deg, #06e2eb 0%, #3b82f6 50%, #ec4899 100%);
             border: none;
-            color: #0b1120;
+            color: #ffffff;
             font-weight: 700;
             padding: 13px;
-            border-radius: 12px;
+            border-radius: 14px;
             width: 100%;
             font-size: 1rem;
-            letter-spacing: 0.5px;
-            box-shadow: 0 8px 20px rgba(1, 216, 225, 0.3);
+            letter-spacing: 0.4px;
+            box-shadow: 0 10px 26px rgba(99, 102, 241, 0.4);
             transition: all 0.3s ease;
         }
         .btn-login:hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(1, 216, 225, 0.5);
-            color: #000;
-        }
-        .credentials-hint {
-            background: rgba(1, 216, 225, 0.08);
-            border: 1px dashed rgba(1, 216, 225, 0.3);
-            border-radius: 12px;
-            padding: 12px 16px;
-            font-size: 0.85rem;
-            margin-bottom: 24px;
+            box-shadow: 0 14px 32px rgba(236, 72, 153, 0.45);
+            color: #ffffff;
         }
     </style>
 </head>
@@ -132,20 +133,11 @@
 
     <div class="login-card">
         <div class="brand-logo-wrap">
-            <img src="{{ asset('images/logo.svg') }}" alt="MS Solutions">
+            <div class="brand-logo-pill">
+                <img src="{{ $siteLogoUrl ?? asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}">
+            </div>
             <h4 class="mt-3 fw-bold text-white">Admin Control Center</h4>
-            <p class="text-secondary small">Sign in to manage portfolios, sections & content</p>
-        </div>
-
-        <div class="credentials-hint">
-            <div class="d-flex align-items-center mb-1">
-                <i class="fa fa-info-circle text-info me-2"></i>
-                <span class="fw-semibold text-info">Authorized Credentials</span>
-            </div>
-            <div class="d-flex justify-content-between small text-light mt-1">
-                <span>Username: <strong class="text-white">Mafiur</strong></span>
-                <span>Password: <strong class="text-white">12345678</strong></span>
-            </div>
+            <p class="text-secondary small mb-0">Sign in to manage portfolios, logo, contact &amp; settings</p>
         </div>
 
         @if($errors->any())
@@ -163,18 +155,21 @@
         <form method="POST" action="{{ route('login') }}">
             @csrf
             <div class="mb-3">
-                <label class="form-label small text-secondary fw-semibold">Username or Email</label>
+                <label class="form-label small text-light fw-semibold">Admin Username or Email</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa fa-user"></i></span>
-                    <input type="text" name="login" class="form-control" placeholder="Enter username" value="{{ old('login', 'Mafiur') }}" required autofocus>
+                    <input type="text" name="login" class="form-control" placeholder="Enter your admin username" value="{{ old('login') }}" required autofocus>
                 </div>
             </div>
 
             <div class="mb-4">
-                <label class="form-label small text-secondary fw-semibold">Password</label>
+                <label class="form-label small text-light fw-semibold">Password</label>
                 <div class="input-group">
                     <span class="input-group-text"><i class="fa fa-lock"></i></span>
-                    <input type="password" name="password" class="form-control" placeholder="Enter password" value="12345678" required>
+                    <input type="password" name="password" id="loginPassword" class="form-control" placeholder="Enter your password" required>
+                    <button type="button" class="btn btn-outline-secondary" id="toggleLoginPw" style="border-color: rgba(255,255,255,0.14); border-radius: 0 12px 12px 0;">
+                        <i class="fa fa-eye"></i>
+                    </button>
                 </div>
             </div>
 
@@ -183,13 +178,30 @@
                     <input class="form-check-input" type="checkbox" name="remember" id="remember" checked>
                     <label class="form-check-label small text-secondary" for="remember">Keep me logged in</label>
                 </div>
-                <a href="{{ route('home') }}" class="small text-info text-decoration-none"><i class="fa fa-arrow-left me-1"></i> Live Site</a>
+                <a href="{{ route('home') }}" class="small text-info text-decoration-none"><i class="fa fa-arrow-left me-1"></i> Back to Live Site</a>
             </div>
 
             <button type="submit" class="btn btn-login">
-                <i class="fa fa-shield-alt me-2"></i> Access Dashboard
+                <i class="fa fa-shield-alt me-2"></i> Sign In to Dashboard
             </button>
         </form>
     </div>
+
+    <script>
+        const btn = document.getElementById('toggleLoginPw');
+        const pw = document.getElementById('loginPassword');
+        if (btn && pw) {
+            btn.addEventListener('click', function() {
+                const icon = this.querySelector('i');
+                if (pw.type === 'password') {
+                    pw.type = 'text';
+                    icon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    pw.type = 'password';
+                    icon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            });
+        }
+    </script>
 </body>
 </html>

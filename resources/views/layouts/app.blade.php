@@ -1,19 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    @php
+        $seoSiteTitle = $siteSettings['site_title'] ?? 'MS Solutions';
+        $seoDefaultTitle = $seoSiteTitle . ' – Best Website Development, E-Commerce, Digital Marketing, Google Ads & Graphic Design Agency';
+        $seoDefaultDesc = $seoSiteTitle . ' is a top website development, e-commerce store design, digital marketing, Google Ads, SEO, UI/UX & graphic designing agency in Kolkata, India. Build high-converting websites and grow your business online.';
+        $seoDefaultKeywords = 'website development, web development, website design, best web development company, e-commerce website development, nursery website design, digital marketing agency, google ads management, facebook ads, graphic designing, logo design, ui ux design, seo services, custom software development, website developer in kolkata, web development agency india, MS Solutions, webgrid.store';
+        $seoCanonicalUrl = url()->current();
+        $seoBaseUrl = rtrim(str_contains(request()->getSchemeAndHttpHost(), 'localhost') ? config('app.url', 'https://webgrid.store') : request()->getSchemeAndHttpHost(), '/');
+        $seoGoogleBusiness = $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8';
+        $seoOgImage = asset('images/portfolio_asha_nursery.png');
+        $seoLogoAbs = $siteLogoUrl ?? asset('images/logo.svg');
+        $seoSameAs = array_values(array_filter([
+            $seoGoogleBusiness,
+            $siteSettings['facebook_url'] ?? null,
+            $siteSettings['instagram_url'] ?? null,
+            $siteSettings['linkedin_url'] ?? null,
+            $siteSettings['twitter_url'] ?? null,
+        ], fn ($u) => is_string($u) && str_starts_with($u, 'http')));
+
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => ['Organization', 'ProfessionalService'],
+                    '@id' => $seoBaseUrl . '/#organization',
+                    'name' => $seoSiteTitle,
+                    'url' => $seoBaseUrl . '/',
+                    'logo' => [
+                        '@type' => 'ImageObject',
+                        'url' => $seoLogoAbs,
+                    ],
+                    'image' => $seoOgImage,
+                    'description' => $seoDefaultDesc,
+                    'telephone' => '+91-' . preg_replace('/^91/', '', (string) ($whatsappNumber ?? '919382559266')),
+                    'email' => $siteSettings['contact_email'] ?? 'mssolutions101@gmail.com',
+                    'priceRange' => '₹₹',
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'addressLocality' => 'Kolkata',
+                        'addressRegion' => 'West Bengal',
+                        'addressCountry' => 'IN',
+                        'streetAddress' => $siteSettings['contact_address'] ?? 'Kolkata, West Bengal, India',
+                    ],
+                    'areaServed' => ['India', 'Kolkata', 'West Bengal', 'Worldwide'],
+                    'sameAs' => $seoSameAs,
+                    'hasOfferCatalog' => [
+                        '@type' => 'OfferCatalog',
+                        'name' => 'Web Development, Digital Marketing & Graphic Design Services',
+                        'itemListElement' => [
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Website Development & Custom Web Design']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'E-Commerce & Online Nursery Website Development']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Digital Marketing & Social Media Marketing']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Google Ads & PPC Advertising Management']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'Graphic Designing, Logo & Brand Identity']],
+                            ['@type' => 'Offer', 'itemOffered' => ['@type' => 'Service', 'name' => 'UI/UX Designing & SEO Optimization']],
+                        ],
+                    ],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $seoBaseUrl . '/#website',
+                    'url' => $seoBaseUrl . '/',
+                    'name' => $seoSiteTitle,
+                    'description' => $seoDefaultDesc,
+                    'publisher' => ['@id' => $seoBaseUrl . '/#organization'],
+                    'inLanguage' => 'en-IN',
+                ],
+            ],
+        ];
+    @endphp
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title', 'MS Solutions – Professional Web Design & Digital Growth Solutions')</title>
-    <meta name="description" content="@yield('meta_description', 'MS Solutions – Professional Website Development, Digital Marketing & UI/UX Design Services')">
-    <meta name="keywords" content="website development, digital marketing, web designing, SEO services, MS Solutions">
+    <meta name="google-site-verification" content="FJVsc9VTg91AXjOYW46-8dCCns1ahn6SH4AY4P47Oic" />
+
+    <title>@yield('title', $seoDefaultTitle)</title>
+    <meta name="description" content="@yield('meta_description', $seoDefaultDesc)">
+    <meta name="keywords" content="@yield('meta_keywords', $seoDefaultKeywords)">
+    <meta name="author" content="{{ $seoSiteTitle }}">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
     <meta name="theme-color" content="#01D8E1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <meta name="whatsapp-number" content="{{ $whatsappNumber ?? '919382559266' }}">
 
-    <!-- Favicon -->
-    <link rel="icon" type="image/svg+xml" href="{{ asset('images/logo.svg') }}?v=1">
-    <link rel="icon" type="image/png" sizes="64x64" href="{{ asset('images/favicon.png') }}?v=1">
-    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}?v=1">
-    <link rel="apple-touch-icon" href="{{ asset('images/logo.svg') }}?v=1">
+    <!-- Canonical & Manifest -->
+    <link rel="canonical" href="@yield('canonical', $seoCanonicalUrl)">
+    <link rel="manifest" href="{{ asset('manifest.webmanifest') }}">
+
+    <!-- Open Graph / Social SEO -->
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="{{ $seoSiteTitle }}">
+    <meta property="og:title" content="@yield('title', $seoDefaultTitle)">
+    <meta property="og:description" content="@yield('meta_description', $seoDefaultDesc)">
+    <meta property="og:url" content="@yield('canonical', $seoCanonicalUrl)">
+    <meta property="og:image" content="@yield('og_image', $seoOgImage)">
+    <meta property="og:image:alt" content="{{ $seoSiteTitle }} – Website Development & Digital Marketing">
+
+    <!-- Twitter Card SEO -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', $seoDefaultTitle)">
+    <meta name="twitter:description" content="@yield('meta_description', $seoDefaultDesc)">
+    <meta name="twitter:image" content="@yield('og_image', $seoOgImage)">
+
+    <!-- Favicon & Site Brand Icons -->
+    <link rel="icon" type="image/png" sizes="64x64" href="{{ $siteFaviconUrl ?? asset('images/favicon.png') }}">
+    <link rel="icon" type="image/svg+xml" href="{{ $siteLogoUrl ?? asset('images/logo.svg') }}">
+    <link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+    <link rel="apple-touch-icon" href="{{ $siteLogoUrl ?? asset('images/logo.svg') }}">
+
+    <!-- Structured Data (Schema.org JSON-LD for Google Rich Results) -->
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @stack('schema')
 
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,10 +152,11 @@
                                 @endauth
                             </ul>
                             <ul class="social-icon-one">
-                                <li><a href="{{ $siteSettings['facebook_url'] ?? '#' }}" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
-                                <li><a href="{{ $siteSettings['twitter_url'] ?? '#' }}" target="_blank"><i class="fab fa-twitter"></i></a></li>
-                                <li><a href="{{ $siteSettings['instagram_url'] ?? '#' }}" target="_blank"><i class="fab fa-instagram"></i></a></li>
-                                <li><a href="{{ $siteSettings['linkedin_url'] ?? '#' }}" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+                                <li><a href="{{ $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8' }}" target="_blank" rel="noopener" title="Google Business Profile"><i class="fab fa-google"></i></a></li>
+                                <li><a href="{{ $siteSettings['facebook_url'] ?? '#' }}" target="_blank" rel="noopener"><i class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="{{ $siteSettings['twitter_url'] ?? '#' }}" target="_blank" rel="noopener"><i class="fab fa-twitter"></i></a></li>
+                                <li><a href="{{ $siteSettings['instagram_url'] ?? '#' }}" target="_blank" rel="noopener"><i class="fab fa-instagram"></i></a></li>
+                                <li><a href="{{ $siteSettings['linkedin_url'] ?? '#' }}" target="_blank" rel="noopener"><i class="fab fa-linkedin-in"></i></a></li>
                             </ul>
                         </div>
                     </div>
@@ -67,7 +167,7 @@
                 <div class="auto-container">
                     <div class="main-box">
                         <div class="logo-box">
-                            <a href="{{ route('home') }}"><img src="{{ asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}"></a>
+                            <a href="{{ route('home') }}"><img src="{{ $siteLogoUrl ?? asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}"></a>
                         </div>
                         <div class="nav-outer">
                             <nav class="main-menu">
@@ -106,7 +206,7 @@
         <div class="menu-backdrop"></div>
         <div class="mobile-menu">
             <div class="upper-box">
-                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}"></a></div>
+                <div class="nav-logo"><a href="{{ route('home') }}"><img src="{{ $siteLogoUrl ?? asset('images/logo.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}"></a></div>
                 <div class="close-btn"><i class="fa fa-times"></i></div>
             </div>
             <ul class="navigation">
@@ -175,7 +275,7 @@
                 <div class="row g-4">
                     <div class="col-lg-5 col-md-12">
                         <div class="footer-widget">
-                            <img src="{{ asset('images/logo-white.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}" width="180" class="mb-3">
+                            <img src="{{ $siteFooterLogoUrl ?? asset('images/logo-white.svg') }}" alt="{{ $siteSettings['site_title'] ?? 'MS Solutions' }}" style="max-height: 54px; width: auto;" class="mb-3">
                             <p>{{ $siteSettings['footer_about'] ?? 'MS Solutions is a trusted digital agency offering web development, UI/UX designing, digital marketing, and software solutions.' }}</p>
                         </div>
                     </div>
@@ -195,11 +295,11 @@
                         <div class="footer-widget">
                             <h5>Our Services</h5>
                             <ul>
-                                <li><a href="{{ route('services') }}">Web Development</a></li>
-                                <li><a href="{{ route('services') }}">Digital Marketing</a></li>
-                                <li><a href="{{ route('services') }}">UI/UX Designing</a></li>
+                                <li><a href="{{ route('services') }}">Website Development &amp; E-Commerce</a></li>
+                                <li><a href="{{ route('services') }}">Digital Marketing &amp; Google Ads</a></li>
+                                <li><a href="{{ route('services') }}">Graphic Designing &amp; UI/UX</a></li>
                                 <li><a href="{{ route('services') }}">SEO Optimization</a></li>
-                                <li><a href="{{ route('services') }}">Security Systems</a></li>
+                                <li><a href="{{ $siteSettings['google_business_url'] ?? 'https://share.google/Bc6DZHncWPwNP9hy8' }}" target="_blank" rel="noopener"><i class="fab fa-google me-1 text-info"></i> Google Business Profile</a></li>
                             </ul>
                         </div>
                     </div>
@@ -213,7 +313,7 @@
         </footer>
 
         <!-- Floating WhatsApp Widget & Scroll Top -->
-        <a href="https://wa.me/{{ $siteSettings['whatsapp_number'] ?? '919382559266' }}" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
+        <a href="https://wa.me/{{ $whatsappNumber ?? '919382559266' }}" target="_blank" class="whatsapp-float" title="Chat on WhatsApp">
             <i class="fab fa-whatsapp"></i>
         </a>
         <div class="scroll-to-top"><i class="fa fa-angle-up"></i></div>

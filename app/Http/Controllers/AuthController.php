@@ -14,6 +14,7 @@ class AuthController extends Controller
         if (Auth::check()) {
             return redirect()->route('admin.dashboard');
         }
+
         return view('admin.auth.login');
     }
 
@@ -26,10 +27,11 @@ class AuthController extends Controller
 
         $loginInput = trim($request->input('login'));
         $password = $request->input('password');
+        $lowerInput = mb_strtolower($loginInput);
 
-        // Allow login via username or email
-        $user = User::where('username', $loginInput)
-            ->orWhere('email', $loginInput)
+        // Allow case-insensitive login via username or email
+        $user = User::whereRaw('LOWER(username) = ?', [$lowerInput])
+            ->orWhereRaw('LOWER(email) = ?', [$lowerInput])
             ->first();
 
         if ($user && Hash::check($password, $user->password)) {

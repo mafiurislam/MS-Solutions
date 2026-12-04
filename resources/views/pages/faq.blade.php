@@ -1,6 +1,27 @@
 @extends('layouts.app')
 
-@section('title', 'FAQ – MS Solutions')
+@section('title', 'Website Development & Digital Marketing FAQ – ' . ($siteSettings['site_title'] ?? 'MS Solutions'))
+@section('meta_description', 'Frequently asked questions about website development cost, timeline, mobile responsiveness, e-commerce design, SEO, and Google Ads at MS Solutions.')
+
+@push('schema')
+@if(isset($faqs) && $faqs->count() > 0)
+@php
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => $faqs->map(fn ($f) => [
+            '@type' => 'Question',
+            'name' => $f->question,
+            'acceptedAnswer' => [
+                '@type' => 'Answer',
+                'text' => $f->answer,
+            ],
+        ])->values()->all(),
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endif
+@endpush
 
 @section('content')
     @php

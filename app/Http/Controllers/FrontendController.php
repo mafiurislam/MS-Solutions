@@ -17,7 +17,11 @@ class FrontendController extends Controller
     public function home()
     {
         $sections = PageSection::where('page', 'home')->where('is_active', true)->get()->keyBy('section_key');
-        $portfolios = Portfolio::where('is_featured', true)->orderBy('order')->take(6)->get();
+        // Show ALL featured portfolios one after another on the home page (no take(6) limit)
+        $portfolios = Portfolio::where('is_featured', true)
+            ->orderBy('order', 'asc')
+            ->orderBy('id', 'asc')
+            ->get();
         $services = Service::where('is_active', true)->orderBy('order')->get();
         $faqs = Faq::where('is_active', true)->where('page_or_category', 'general')->orderBy('order')->get();
 
@@ -43,7 +47,7 @@ class FrontendController extends Controller
     public function portfolios()
     {
         $sections = PageSection::where('page', 'portfolios')->where('is_active', true)->get()->keyBy('section_key');
-        $portfolios = Portfolio::orderBy('order')->get();
+        $portfolios = Portfolio::orderBy('order', 'asc')->orderBy('id', 'asc')->get();
 
         return view('pages.portfolios', compact('sections', 'portfolios'));
     }
@@ -104,12 +108,66 @@ class FrontendController extends Controller
         return back()->with('success', 'Thank you! Your message has been received.');
     }
 
-    public function storagePortfolio(string $filename)
+    public function storageFile(string $folder, string $filename)
     {
+        $allowedFolders = ['portfolios', 'branding', 'blogs', 'sections'];
+        abort_unless(in_array($folder, $allowedFolders, true), 404);
+
         $safeName = basename($filename);
-        $path = 'portfolios/' . $safeName;
+        $path = $folder . '/' . $safeName;
         abort_unless(Storage::disk('public')->exists($path), 404);
 
-        return Storage::disk('public')->response($path);
+        return Storage::disk('public')->response($path, $safeName, [
+            'Cache-Control' => 'public, max-age=86400',
+        ]);
+    }
+
+    public function storagePortfolio(string $filename)
+    {
+        return $this->storageFile('portfolios', $filename);
+    }
+
+    public function googleVerification()
+    {
+        return response('google-site-verification: google1d0432d1e258d46e.html', 200)
+            ->header('Content-Type', 'text/html; charset=UTF-8');
+    }
+
+    public function sitemap()
+    {
+        $baseUrl = request()->getSchemeAndHttpHost();
+        if (str_contains($baseUrl, 'localhost') || str_contains($baseUrl, '127.0.0.1')) {
+            $configured = rtrim((string) config('app.url'), '/');
+            if ($configured && ! str_contains($configured, 'localhost') && ! str_contains($configured, '127.0.0.1')) {
+                $baseUrl = $configured;
+            }
+        }
+        $baseUrl = rtrim($baseUrl, '/');
+        $today = now()->toAtomString();
+
+        $pages = [
+            ['loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'daily'],
+            ['loc' => $baseUrl . '/services', 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => $baseUrl . '/portfolios', 'priority' => '0.9', 'changefreq' => 'weekly'],
+            ['loc' => $baseUrl . '/about', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => $baseUrl . '/blog', 'priority' => '0.8', 'changefreq' => 'weekly'],
+            ['loc' => $baseUrl . '/testimonials', 'priority' => '0.7', 'changefreq' => 'monthly'],
+            ['loc' => $baseUrl . '/faq', 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => $baseUrl . '/contact', 'priority' => '0.9', 'changefreq' => 'monthly'],
+        ];
+
+        $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+        $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+        foreach ($pages as $page) {
+            $xml .= "  <url>\n";
+            $xml .= '    <loc>' . e($page['loc']) . "</loc>\n";
+            $xml .= '    <lastmod>' . $today . "</lastmod>\n";
+            $xml .= '    <changefreq>' . $page['changefreq'] . "</changefreq>\n";
+            $xml .= '    <priority>' . $page['priority'] . "</priority>\n";
+            $xml .= "  </url>\n";
+        }
+        $xml .= '</urlset>';
+
+        return response($xml, 200)->header('Content-Type', 'application/xml; charset=UTF-8');
     }
 }

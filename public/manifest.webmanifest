@@ -1,0 +1,21 @@
+{
+    "name": "MS Solutions – Web Development, Digital Marketing & Graphic Design",
+    "short_name": "MS Solutions",
+    "description": "Best Website Development, E-Commerce Website Design, Digital Marketing, Google Ads & Graphic Designing Agency in Kolkata, India.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#0d1b3e",
+    "theme_color": "#01D8E1",
+    "icons": [
+        {
+            "src": "/images/favicon.png",
+            "sizes": "64x64",
+            "type": "image/png"
+        },
+        {
+            "src": "/images/logo.svg",
+            "sizes": "512x512",
+            "type": "image/svg+xml"
+        }
+    ]
+}
